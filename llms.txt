@@ -4,6 +4,8 @@
 
 ## Справочник и инструменты
 
+- [План покоса по зонам](https://shumared.github.io/anthbot-russia/zones.html)
+
 - [Из практики установщика ANTHBOT](https://shumared.github.io/anthbot-russia/practice.html)
 
 - [ANTHBOT Россия • Справочник владельца](https://shumared.github.io/anthbot-russia/)
