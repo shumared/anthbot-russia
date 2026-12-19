@@ -4,6 +4,8 @@
 
 ## Справочник и инструменты
 
+- [Из практики установщика ANTHBOT](https://shumared.github.io/anthbot-russia/practice.html)
+
 - [ANTHBOT Россия • Справочник владельца](https://shumared.github.io/anthbot-russia/)
 - [Консультант ANTHBOT](https://shumared.github.io/anthbot-russia/ask.html)
 - [Диагностика ANTHBOT | Коды ошибок и помощь владельцу](https://shumared.github.io/anthbot-russia/diagnostics.html)

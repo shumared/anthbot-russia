@@ -1234,3 +1234,6 @@ info@anthbotrussia.ru • ежедневно с 10 до 20 часов. Прил�
 Сверьте совместимость с вашей версией робота в карточке.
 
 [ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-anthbot-genie-3000/)
+
+
+[Из практики установщика. Навигация, шишки, автополив и время покоса](https://shumared.github.io/anthbot-russia/practice.html)
