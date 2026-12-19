@@ -592,7 +592,7 @@
     {
       "kind": "С чего начать",
       "topic": "У меня 12 соток. Какую площадь брать для расчёта?",
-      "answer": "Вычтите дом, парковку, дорожки и грядки. Если они занимают 5 соток, косить нужно 7 соток, то есть 700 м². По площади можно начать с Genie 600 или M9. Если газон занимает все 1200 м², посмотрите Genie 800, M9 Pro или N8. Проверьте также уклоны, узкие проходы и обзор неба.",
+      "answer": "Вычтите дом, парковку, дорожки и грядки. Если они занимают 5 соток, косить нужно 7 соток, то есть 700 м². По площади можно начать с Genie 600 или M9. Если газон занимает все 1200 м², посмотрите Genie 800, M9 Pro или N8 GPS. Проверьте также уклоны, узкие проходы и обзор неба.",
       "url": "https://anthbotrussia.ru/catalog/",
       "links": [
         "https://anthbotrussia.ru/catalog/"
@@ -1661,7 +1661,7 @@
     {
       "kind": "Газон по площади",
       "topic": "Как выбрать робота на 10 соток?",
-      "answer": "Для 1 000 м² у M9 GPS и M9 LiDAR площадь совпадает с заявленным пределом. Если удобное время покоса короткое, сравните с Genie 800 или M9 Pro до 1 500 м². Проверьте время полного задания вместе с подзарядками.",
+      "answer": "На 10 сотках газона начинайте с GPS/RTK или гибрида. Для M9 GPS это верхняя граница. У Genie 800 и M9 Pro есть запас площади. На открытом газоне без ориентиров LiDAR без RTK может хуже проходить края. Проверьте полный цикл с зарядками.",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/",
       "links": [
         "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/",
@@ -1673,7 +1673,7 @@
     {
       "kind": "Газон по площади",
       "topic": "Какой робот нужен на 15 соток?",
-      "answer": "Для 1 500 м² сравните Genie 800, M9 Pro и обе версии N8. Если будете собирать траву, сначала определите место выгрузки. Для мульчирования на смешанном участке с открытыми и затенёнными зонами рассмотрите M9 Pro. Если нужен запас площади, у Genie 1000 указан предел 2 000 м².",
+      "answer": "Для 1 500 м² сравните Genie 800, M9 Pro и N8 GPS. Если будете собирать траву, сначала определите место выгрузки. Для мульчирования на смешанном участке с открытыми и затенёнными зонами рассмотрите M9 Pro. Если нужен запас площади, у Genie 1000 указан предел 2 000 м².",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/",
       "links": [
         "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/",
@@ -2361,5 +2361,147 @@
         "Проверьте высоту среза и дайте траве высохнуть. Если пропуски сохраняются, уточните порядок проверки ножей в руководстве. Не касайтесь режущего диска."
       ]
     }
+  },
+  "picker": {
+    "models": [
+      {
+        "name": "Genie 1000",
+        "nav": "GPS + RTK + 4 камеры",
+        "max": 20,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/",
+        "z": null,
+        "run": 120,
+        "charge": null,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "Genie 3000",
+        "nav": "GPS + RTK + 4 камеры",
+        "max": 36,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/",
+        "z": 30,
+        "run": 240,
+        "charge": 180,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "M5 LiDAR",
+        "nav": "LiDAR + камеры",
+        "max": 5,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/",
+        "z": null,
+        "run": null,
+        "charge": null,
+        "bag": false,
+        "lid": true,
+        "pro": false
+      },
+      {
+        "name": "Genie 800",
+        "nav": "GPS + RTK + 4 камеры",
+        "max": 15,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/",
+        "z": 20,
+        "run": 100,
+        "charge": 150,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "M9 GPS",
+        "nav": "RTK + камеры",
+        "max": 10,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/",
+        "z": 20,
+        "run": null,
+        "charge": null,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "Genie 600",
+        "nav": "GPS + RTK + 4 камеры",
+        "max": 9,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/",
+        "z": 20,
+        "run": 60,
+        "charge": 90,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "M9 Pro",
+        "nav": "LiDAR + RTK + камеры",
+        "max": 15,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/",
+        "z": 30,
+        "run": null,
+        "charge": null,
+        "bag": false,
+        "lid": false,
+        "pro": true
+      },
+      {
+        "name": "N8 LiDAR",
+        "nav": "LiDAR + камеры",
+        "max": 15,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/",
+        "z": null,
+        "run": 70,
+        "charge": 80,
+        "bag": true,
+        "lid": true,
+        "pro": false
+      },
+      {
+        "name": "N8 GPS",
+        "nav": "RTK + камеры",
+        "max": 15,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/",
+        "z": null,
+        "run": null,
+        "charge": null,
+        "bag": true,
+        "lid": false,
+        "pro": false
+      },
+      {
+        "name": "M9 LiDAR",
+        "nav": "LiDAR + камеры",
+        "max": 10,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/",
+        "z": null,
+        "run": 90,
+        "charge": null,
+        "bag": false,
+        "lid": true,
+        "pro": false
+      },
+      {
+        "name": "M5 RTK",
+        "nav": "RTK + камеры",
+        "max": 5,
+        "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/",
+        "z": null,
+        "run": null,
+        "charge": null,
+        "bag": false,
+        "lid": false,
+        "pro": false
+      }
+    ],
+    "rtk_from_sotkas": 10,
+    "preferred_days": 1,
+    "normal_days": 2,
+    "exception_days": 3,
+    "source": "Практика установщика ANTHBOT Россия, сезоны 2025 и 2026. Более 300 установок.",
+    "zones": "Соедините зоны переходами. Под соснами 70 мм после уборки шишек, перед домом 50 мм. При утреннем поливе косите вечером после высыхания травы. Проверьте поддержку отдельных настроек зон."
   }
 }
