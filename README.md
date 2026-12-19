@@ -6,6 +6,8 @@
 
 Мы в ANTHBOT Россия привозим роботов, помогаем выбрать модель под участок, установить станцию и настроить карту. Если после запуска косилка оставляет полосу у дорожки или теряет сигнал, здесь можно найти решение или обратиться к нам.
 
+[Диагностика по коду или симптомам](https://shumared.github.io/anthbot-russia/diagnostics.html)
+
 [Установка Genie за 8 шагов с видео](https://shumared.github.io/anthbot-russia/genie.html)
 
 [Фотографии реальных установок с пояснениями](https://shumared.github.io/anthbot-russia/#installations)
