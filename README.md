@@ -6,6 +6,8 @@
 
 Мы в ANTHBOT Россия привозим роботов, помогаем выбрать модель под участок, установить станцию и настроить карту. Если после запуска косилка оставляет полосу у дорожки или теряет сигнал, здесь можно найти решение или обратиться к нам.
 
+[Модели](https://shumared.github.io/anthbot-russia/models.html) · [Ошибки](https://shumared.github.io/anthbot-russia/errors.html) · [Подготовка](https://shumared.github.io/anthbot-russia/prepare.html) · [Консультант](https://shumared.github.io/anthbot-russia/ask.html)
+
 [Подобрать робота под свой участок с автоматическим расчётом покоса и зарядок](https://shumared.github.io/anthbot-russia/picker.html)
 
 [Диагностика по коду или симптомам](https://shumared.github.io/anthbot-russia/diagnostics.html)

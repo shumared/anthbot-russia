@@ -1,0 +1,68 @@
+# ANTHBOT Россия
+
+> Русскоязычный справочник владельца. Сверяйте инструкции с моделью. Время работы приблизительное.
+
+## Справочник и инструменты
+
+- [ANTHBOT Россия • Справочник владельца](https://shumared.github.io/anthbot-russia/)
+- [Консультант ANTHBOT](https://shumared.github.io/anthbot-russia/ask.html)
+- [Диагностика ANTHBOT | Коды ошибок и помощь владельцу](https://shumared.github.io/anthbot-russia/diagnostics.html)
+- [Ошибки ANTHBOT](https://shumared.github.io/anthbot-russia/errors.html)
+- [Установка ANTHBOT Genie за 8 шагов | ANTHBOT Россия](https://shumared.github.io/anthbot-russia/genie.html)
+- [Модели ANTHBOT](https://shumared.github.io/anthbot-russia/models.html)
+- [Подбор робота-газонокосилки ANTHBOT по участку](https://shumared.github.io/anthbot-russia/picker.html)
+- [Подготовка участка к установке](https://shumared.github.io/anthbot-russia/prepare.html)
+
+## Модели
+
+- [ANTHBOT M5 LiDAR](https://shumared.github.io/anthbot-russia/m5-lidar.html)
+- [ANTHBOT M5 RTK](https://shumared.github.io/anthbot-russia/m5-rtk.html)
+- [ANTHBOT Pion 1000](https://shumared.github.io/anthbot-russia/pion-1000.html)
+- [ANTHBOT Genie 600](https://shumared.github.io/anthbot-russia/genie-600.html)
+- [ANTHBOT M9 GPS](https://shumared.github.io/anthbot-russia/m9-gps.html)
+- [ANTHBOT M9 LiDAR](https://shumared.github.io/anthbot-russia/m9-lidar.html)
+- [ANTHBOT Genie 800](https://shumared.github.io/anthbot-russia/genie-800.html)
+- [ANTHBOT M9 Pro](https://shumared.github.io/anthbot-russia/m9-pro.html)
+- [ANTHBOT N8 LiDAR](https://shumared.github.io/anthbot-russia/n8-lidar.html)
+- [ANTHBOT N8 GPS](https://shumared.github.io/anthbot-russia/n8-gps.html)
+- [ANTHBOT Genie 1000](https://shumared.github.io/anthbot-russia/genie-1000.html)
+- [ANTHBOT Genie 3000](https://shumared.github.io/anthbot-russia/genie-3000.html)
+
+## Коды ошибок
+
+- [Ошибка E101 ANTHBOT. Слабый сигнал RTK](https://shumared.github.io/anthbot-russia/e101.html)
+- [Ошибка E102 ANTHBOT. Питание или сигнал RTK](https://shumared.github.io/anthbot-russia/e102.html)
+- [Ошибка E103 ANTHBOT. Помехи или калибровка RTK](https://shumared.github.io/anthbot-russia/e103.html)
+- [Ошибка E104 ANTHBOT. Нет сопряжения LoRa](https://shumared.github.io/anthbot-russia/e104.html)
+- [Ошибка E201 ANTHBOT. Датчик столкновения](https://shumared.github.io/anthbot-russia/e201.html)
+- [Ошибка E202 ANTHBOT. Датчик наклона IMU](https://shumared.github.io/anthbot-russia/e202.html)
+- [Ошибка E203 ANTHBOT. Датчик дождя](https://shumared.github.io/anthbot-russia/e203.html)
+- [Ошибка E204 ANTHBOT. Робот поднят или застрял](https://shumared.github.io/anthbot-russia/e204.html)
+- [Ошибка E205 ANTHBOT. Крепление или повреждение ножей](https://shumared.github.io/anthbot-russia/e205.html)
+- [Ошибка E301 ANTHBOT. Робот не заряжается](https://shumared.github.io/anthbot-russia/e301.html)
+- [Ошибка E302 ANTHBOT. Робот застрял](https://shumared.github.io/anthbot-russia/e302.html)
+- [Ошибка E303 ANTHBOT. Запуск на склоне](https://shumared.github.io/anthbot-russia/e303.html)
+- [Ошибка E304 ANTHBOT. Не определено положение](https://shumared.github.io/anthbot-russia/e304.html)
+- [Ошибка E305 ANTHBOT. Нестабильный сигнал RTK](https://shumared.github.io/anthbot-russia/e305.html)
+- [Ошибка E306 ANTHBOT. За пределами газона](https://shumared.github.io/anthbot-russia/e306.html)
+- [Ошибка E400 ANTHBOT. Левое колесо](https://shumared.github.io/anthbot-russia/e400.html)
+- [Ошибка E410 ANTHBOT. Правое колесо](https://shumared.github.io/anthbot-russia/e410.html)
+- [Ошибка E420 ANTHBOT. Регулировка высоты](https://shumared.github.io/anthbot-russia/e420.html)
+- [Ошибка E430 ANTHBOT. Привод ножей](https://shumared.github.io/anthbot-russia/e430.html)
+- [Ошибка E501 ANTHBOT. Сбой зарядки](https://shumared.github.io/anthbot-russia/e501.html)
+- [Ошибка E502 ANTHBOT. Слишком жарко](https://shumared.github.io/anthbot-russia/e502.html)
+- [Ошибка E503 ANTHBOT. Слишком холодно](https://shumared.github.io/anthbot-russia/e503.html)
+- [Ошибка E600 ANTHBOT. Сбой камер](https://shumared.github.io/anthbot-russia/e600.html)
+- [Ошибка E601 ANTHBOT. Загрязнена передняя левая камера](https://shumared.github.io/anthbot-russia/e601.html)
+- [Ошибка E602 ANTHBOT. Загрязнена передняя правая камера](https://shumared.github.io/anthbot-russia/e602.html)
+- [Ошибка E603 ANTHBOT. Загрязнена левая камера](https://shumared.github.io/anthbot-russia/e603.html)
+- [Ошибка E604 ANTHBOT. Загрязнена правая камера](https://shumared.github.io/anthbot-russia/e604.html)
+- [Ошибка E605 ANTHBOT. Запуск передней левой камеры](https://shumared.github.io/anthbot-russia/e605.html)
+- [Ошибка E606 ANTHBOT. Запуск передней правой камеры](https://shumared.github.io/anthbot-russia/e606.html)
+- [Ошибка E607 ANTHBOT. Запуск левой камеры](https://shumared.github.io/anthbot-russia/e607.html)
+- [Ошибка E608 ANTHBOT. Запуск правой камеры](https://shumared.github.io/anthbot-russia/e608.html)
+- [Ошибка E700 ANTHBOT. Защитная остановка](https://shumared.github.io/anthbot-russia/e700.html)
+
+## Данные
+
+- [Каталог и справочник JSON](https://shumared.github.io/anthbot-russia/anthbot.json)
