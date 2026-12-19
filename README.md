@@ -6,644 +6,1219 @@
 
 Мы в ANTHBOT Россия привозим роботов, помогаем выбрать модель под участок, установить станцию и настроить карту. Если после запуска косилка оставляет полосу у дорожки или теряет сигнал, здесь можно найти решение или обратиться к нам.
 
-Сведения на 19.12.2026. Площадь газона взята из описаний моделей. Видеоуроки относятся к Genie. Примеры и анонсы взяты из канала ANTHBOT Россия. Ответы и коды из общего FAQ сверяйте с инструкцией своей версии.
+19.12.2026. Площадь по описаниям моделей. Видео относятся к Genie. Примеры и анонсы взяты из открытого канала ANTHBOT Россия. Региональные версии других марок приведены по документации производителей. Это сравнение характеристик, а не результаты совместного теста.
 
-[Выбрать робота](#роботы) · [Примеры](#примеры-из-канала) · [Анонсы](#анонсы) · [Видео](#видео-genie) · [Приложение](#приложение) · [Уход](#эксплуатация) · [Ошибки](#ошибки) · [Поддержка](#поддержка) · [Аксессуары](#аксессуары)
-## С чего начать
-
-### [Как понять, сколько времени я сэкономлю?](https://anthbotrussia.ru/)
-
-Засеките весь покос от выноса косилки до уборки последнего мешка. Умножьте на число покосов в неделю. В нашем примере это 24–32 часа за четыре недели. Часть времени всё равно уйдёт на уход за роботом и подрезку труднодоступных мест.
-
-### [У меня 12 соток. Какую площадь брать для расчёта?](https://anthbotrussia.ru/catalog/)
-
-Вычтите дом, парковку, дорожки и грядки. Если они занимают 5 соток, косить нужно 7 соток, то есть 700 м². По площади можно начать с Genie 600 или M9. Если газон занимает все 1200 м², посмотрите Genie 800, M9 Pro или N8. Проверьте также уклоны, узкие проходы и обзор неба.
-
-### [Придётся ли прокладывать провод?](https://anthbotrussia.ru/catalog/)
-
-У Pion 1000 границу задаёт кабель. В комплекте 180 м, поэтому измерьте длину периметра. Для Genie проверьте, есть ли открытое место под RTK-антенну. У M5, M9 и N8 есть версии с LiDAR. Сравнивайте точные названия в карточках.
-
-### [Нужно ли выгребать траву после робота?](https://anthbotrussia.ru/catalog/)
-
-При регулярном мульчировании мелкий срез остаётся на газоне. Если траву нужно собирать, посмотрите N8 GPS с травосборником. Его потребуется опорожнять.
-
-### [Что делать, если трава уже по колено?](https://anthbotrussia.ru/#guide)
-
-Сначала пройдите участок обычной косилкой. Робот поддерживает высоту на подготовленном газоне. В первом видео для Genie рекомендуют перед запуском оставить не более 7 см.
-
-### [Можно ли установить самому?](https://anthbotrussia.ru/install/)
-
-Для Genie начните с роликов ниже. Для Pion откройте руководство по укладке кабеля. Если хотите поручить запуск специалисту, на сайте есть выездная установка.
-
-### [Что проверить при первом выезде?](https://anthbotrussia.ru/faq/)
-
-Посмотрите, как робот проходит узкие места, огибает клумбы и возвращается на базу. Отметьте места пропусков на карте. При необходимости поправьте границы и запретные зоны.
-
-### [Что останется делать мне?](https://anthbotrussia.ru/faq/)
-
-Убирать с газона игрушки и ветки, осматривать ножи, чистить робота и готовить его к зиме. У высокой стенки может остаться полоска для триммера.
+[С чего начать](#start) · [Газон по площади](#area-guide) · [Условия участка](#garden) · [Как работает навигация](#navigation) · [Сравнение ANTHBOT](#compare) · [Другие марки](#brands) · [Время и расходы](#time) · [ANTHBOT Россия](#company) · [Примеры из канала](#cases) · [Анонсы](#news) · [Видео Genie](#video) · [Приложение](#app) · [Эксплуатация](#care) · [Спутниковая навигация](#rtk) · [Ошибки](#errors) · [Поддержка](#support) · [Услуги](#service) · [Аксессуары](#accessories)
 
 ## Роботы
 
-### Pion
+| Исполнение | Газон до | Навигация | Артикул |
+|---|---:|---|---|
+| [M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) | 500 м² | LiDAR + камеры | 341324 |
+| [M5 RTK](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/) | 500 м² | RTK + камеры | 374996 |
+| [Pion 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/) | 600 м² | Кабель 180 м | 301377 |
+| [Genie 600](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/) | 900 м² | GPS + RTK + 4 камеры | 301677 |
+| [M9 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/) | 1000 м² | RTK + камеры | 374961 |
+| [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) | 1000 м² | LiDAR + камеры | 341328 |
+| [Genie 800](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/) | 1500 м² | GPS + RTK + 4 камеры | 341323 |
+| [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/) | 1500 м² | LiDAR + RTK + камеры | 375156 |
+| [N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/) | 1500 м² | RTK + камеры | 374962 |
+| [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/) | 1500 м² | LiDAR + камеры | 341325 |
+| [Genie 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/) | 2000 м² | GPS + RTK + 4 камеры | 301375 |
+| [Genie 3000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/) | 3600 м² | GPS + RTK + 4 камеры | 301516 |
 
-- [Pion 1000 · Кабель 180 м · до 600 м² · арт. 301377](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/)
+<a name="start"></a>
 
-### Genie
+## С чего начать
 
-- [Genie 600 · GPS + RTK + 4 камеры · до 900 м² · арт. 301677](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/)
-- [Genie 800 · GPS + RTK + 4 камеры · до 1500 м² · арт. 341323](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/)
-- [Genie 1000 · GPS + RTK + 4 камеры · до 2000 м² · арт. 301375](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/)
-- [Genie 3000 · GPS + RTK + 4 камеры · до 3600 м² · арт. 301516](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/)
+### Как понять, сколько времени я сэкономлю?
 
-### M5
+Засеките весь покос от выноса косилки до уборки последнего мешка. Умножьте на число покосов в неделю. В нашем примере это 24–32 часа за четыре недели. Часть времени всё равно уйдёт на уход за роботом и подрезку труднодоступных мест.
 
-- [M5 LiDAR · LiDAR · до 500 м² · арт. 341324](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/)
-- [M5 RTK · RTK + AI Vision · до 500 м² · арт. 374996](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/)
+[ANTHBOT Россия](https://anthbotrussia.ru/)
 
-### M9
+### У меня 12 соток. Какую площадь брать для расчёта?
 
-- [M9 GPS · GPS + AI · до 1000 м² · арт. 374961](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/)
-- [M9 LiDAR · LiDAR · до 1000 м² · арт. 341328](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/)
-- [M9 Pro · LiDAR + RTK-GPS · до 1500 м² · арт. 375156](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+Вычтите дом, парковку, дорожки и грядки. Если они занимают 5 соток, косить нужно 7 соток, то есть 700 м². По площади можно начать с Genie 600 или M9. Если газон занимает все 1200 м², посмотрите Genie 800, M9 Pro или N8. Проверьте также уклоны, узкие проходы и обзор неба.
 
-### N8
+[ANTHBOT Россия](https://anthbotrussia.ru/catalog/)
 
-- [N8 GPS · GPS · до 1500 м² · арт. 374962](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/)
-- [N8 LiDAR · LiDAR · до 1500 м² · арт. 341325](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/)
+### Придётся ли прокладывать провод?
+
+У Pion 1000 границу задаёт кабель. В комплекте 180 м, поэтому измерьте длину периметра. Для Genie проверьте, есть ли открытое место под RTK-антенну. У M5, M9 и N8 есть версии с LiDAR. Сравнивайте точные названия в карточках.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/catalog/)
+
+### Нужно ли выгребать траву после робота?
+
+При мульчировании мелкий срез остаётся на газоне. Обе версии N8 также поддерживают сбор и автоматическую выгрузку. Запланируйте место сброса и решите, как будете использовать собранную траву.
+
+[N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/)
+
+### Что делать, если трава уже по колено?
+
+Сначала пройдите участок обычной косилкой. Робот поддерживает высоту на подготовленном газоне. В первом видео для Genie рекомендуют перед запуском оставить не более 7 см.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/#guide)
+
+### Можно ли установить самому?
+
+Для Genie начните с роликов ниже. Для Pion откройте руководство по укладке кабеля. Если хотите поручить запуск специалисту, на сайте есть выездная установка.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/install/)
+
+### Что проверить при первом выезде?
+
+Посмотрите, как робот проходит узкие места, огибает клумбы и возвращается на базу. Отметьте места пропусков на карте. При необходимости поправьте границы и запретные зоны.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Что останется делать мне?
+
+Убирать с газона игрушки и ветки, осматривать ножи, чистить робота и готовить его к зиме. У высокой стенки может остаться полоска для триммера.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="area-guide"></a>
+
+## Газон по площади
+
+### Что взять для 5 соток?
+
+На 500 м² можно сравнить M5 RTK и M5 LiDAR. Для первого оцените обзор неба для антенны. Для второго посмотрите, есть ли вокруг газона постоянные ориентиры. Если допустима укладка провода, проверьте длину контура для Pion 1000.
+
+[M5 RTK](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/) · [M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) · [Pion 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/)
+
+### Хватит ли M5 на 6 соток?
+
+Шесть соток газона составляют 600 м², а для M5 указано до 500 м². Если часть участка занимает дом, перемерьте траву. При полных 600 м² посмотрите Pion 1000 с проводом или Genie 600 без провода. У Genie 600 заявлено до 900 м².
+
+[M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) · [Genie 600](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/) · [Pion 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/)
+
+### Какая модель подойдёт на 8 соток?
+
+На открытом газоне в 800 м² можно начать с Genie 600. Если под устройство антенны нет подходящего места, сравните с M9 LiDAR. При обязательном сборе травы отбор сразу сужается до N8.
+
+[Genie 600](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/)
+
+### Как выбрать робота на 10 соток?
+
+Для 1 000 м² у M9 GPS и M9 LiDAR площадь совпадает с заявленным пределом. Если удобное время покоса короткое, сравните с Genie 800 или M9 Pro до 1 500 м². Проверьте время полного задания вместе с подзарядками.
+
+[M9 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [Genie 800](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### Какой робот нужен на 15 соток?
+
+Для 1 500 м² сравните Genie 800, M9 Pro и обе версии N8. Если будете собирать траву, сначала определите место выгрузки. Для мульчирования на смешанном участке с открытыми и затенёнными зонами рассмотрите M9 Pro. Если нужен запас площади, у Genie 1000 указан предел 2 000 м².
+
+[Genie 800](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/) · [N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/) · [Genie 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/)
+
+### Что выбрать для 20 соток?
+
+Если все 2 000 м² заняты газоном, Genie 1000 подходит по верхней границе площади. Для сравнения у Genie 3000 заявлено до 3 600 м² и до 240 минут работы вместо 120. На сложном участке измерьте полный цикл в одной зоне перед тем, как составить расписание для остальных.
+
+[Genie 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/) · [Genie 3000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/)
+
+### Можно ли обслуживать 30 соток одним роботом?
+
+По площади 3 000 м² в этой подборке проходит Genie 3000. Проверьте доступ между газонами и возможность установки RTK. Если их разделяет непроходимый барьер, обсудите независимое обслуживание каждой части.
+
+[Genie 3000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/)
+
+### А если газон больше 36 соток?
+
+Среди перечисленных исполнений одна машина не покрывает заявленную площадь свыше 3 600 м². Разделите план на независимые газоны и рассчитайте площадь каждого. Для нескольких роботов нужно продумать места зарядки, питание и зоны работы.
+
+[Genie 3000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/)
+
+<a name="garden"></a>
+
+## Условия участка
+
+### На участке много деревьев. С чего начать?
+
+Отметьте на плане плотные кроны, высокие стены и открытые места. Для огороженного сада сравните модели LiDAR. Если есть и большая открытая часть, и узкие участки под деревьями, посмотрите M9 Pro. Проверьте реальный переход между ними на демонстрации.
+
+[M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### Что выбрать, если GPS регулярно пропадает?
+
+У моделей LiDAR без внешней RTK-станции навигация не требует спутниковой привязки. M9 Pro сочетает оба способа. Сначала проверьте, что на газоне достаточно ориентиров. Потеря GPS и недоступность приложения через интернет требуют разных проверок.
+
+[M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### Что проверить на открытой лужайке без забора?
+
+Для RTK ищите место с хорошим обзором неба. Если рассматриваете LiDAR, проверьте устойчивость позиционирования в середине газона вдали от зданий. В описаниях LiDAR-версий M5, M9 и N8 производитель ориентируется на огороженные участки.
+
+[M5 RTK](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/) · [M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/)
+
+### Подойдёт ли робот для дачи, где бываю по выходным?
+
+До отъезда проверьте полный автоматический цикл и следующий запуск по графику. Убедитесь, что робот вернулся на базу и начал заряжаться, а вы видите его состояние через мобильную сеть телефона. Заранее решите, кто сможет подойти к роботу при остановке.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Нужна ли связь на каждом метре газона?
+
+В FAQ Wi-Fi указан для запуска, обновлений и дистанционного контроля. Во время кошения робот ориентируется по своей системе навигации. Проверьте по отдельности построение карты, выполнение графика и доступ из дома. Для выбранной версии уточните требования подключения.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Как оценить узкий проход?
+
+Измерьте самое тесное место, поворот на входе и пространство на выходе. Уточните в инструкции для выбранной версии минимальную ширину. На пробном запуске проверьте самостоятельный проход туда и обратно. Ширина ножевого диска не определяет ширину проезда.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/install/)
+
+### Как измерить уклон без угломера?
+
+Разделите перепад высоты на горизонтальное расстояние и умножьте на 100. Например, 30 см подъёма на 1 м по горизонтали дают 30%, примерно 17°. Сравните с пределом модели и отдельно проверьте условия у края. Для M9 Pro указано 45%, примерно 24°.
+
+[M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### Хватит ли 180 метров кабеля Pion?
+
+Прямоугольник 20 × 30 м и полоса 5 × 120 м имеют одинаковую площадь 600 м². Их внешние контуры составляют 100 и 250 м. Во втором случае комплектного кабеля уже недостаточно. Считайте всю линию по плану укладки с обходами.
+
+[Pion 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/)
+
+### Почему на участке остаётся узкая полоска у стены?
+
+У высокой стены корпус не даёт ножам дойти до самого края. Там может потребоваться триммер. Рядом с дорожкой вровень с травой у Genie можно настроить выезд на разрешённый отрезок. Для ступеней и перепадов высоты такой приём не подходит.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="navigation"></a>
+
+## Как работает навигация
+
+### Что задаёт границу у Pion?
+
+При установке вдоль границы укладывают провод. Этот вариант удобен при постоянной форме газона. Если потом сделать новую клумбу или расширить лужайку, заранее оцените, потребуется ли изменить трассу провода.
+
+[Pion 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/)
+
+### Что делает RTK и почему важна антенна?
+
+Спутниковая система определяет положение, а RTK помогает уточнить координаты. В серии Genie дополнительно работают четыре камеры. Прежде чем выбирать место у стены, оцените видимость неба. В FAQ рекомендовано отступить от высоких стен и ограждений минимум на 3 м.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/) · [Genie 800](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/)
+
+### Как ориентируется LiDAR?
+
+Лазерный датчик измеряет расстояния до объектов, а робот использует окружающую геометрию для построения карты. Для M9 LiDAR внешняя RTK-станция не нужна. Покажите установщику длинные однообразные участки и открытые места, где мало ориентиров.
+
+[M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/)
+
+### Зачем M9 Pro сразу две системы?
+
+RTK используется на открытых участках, а LiDAR помогает при ухудшении спутникового сигнала. Камеры добавляют визуальную информацию. При выборе проверьте переход из открытого газона за дом. Важно, чтобы робот сохранил правильное положение на карте.
+
+[M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+<a name="compare"></a>
+
+## Сравнение ANTHBOT
+
+### Genie 1000 или Genie 3000?
+
+Площадь по карточкам составляет 2 000 и 3 600 м², время работы до 120 и 240 минут соответственно. Ширина среза у обоих 20 см. Для 2 500 м² выбор по площади однозначен. На меньшем газоне решите, важно ли закончить работу за более короткое окно.
+
+[Genie 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/) · [Genie 3000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/)
+
+### M5 LiDAR или M9 LiDAR?
+
+M5 рассчитан на 500 м², M9 на 1 000 м². Если на участке 8 соток под травой только 450 м², по площади подходят оба. При 800 м² чистого газона из этой пары остаётся M9.
+
+[M5 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/)
+
+### M9 GPS, M9 LiDAR или M9 Pro?
+
+Первые две модели рассчитаны на 1 000 м². У GPS есть RTK и камеры, у LiDAR нет необходимости в отдельной RTK-станции. Pro сочетает обе технологии и рассчитан на 1 500 м². Проверьте полное название на карточке товара перед заказом.
+
+[M9 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/) · [M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### Genie 800 или M9 Pro?
+
+Площадь одинакова, до 1 500 м². У Genie 800 спутниковая навигация с RTK и четырьмя камерами. У M9 Pro дополнительно есть LiDAR. Если обзор неба хороший, сравните удобство монтажа. Если за домом сигнал нестабилен, испытайте там Pro.
+
+[Genie 800](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### N8 или M9 Pro?
+
+Оба варианта рассчитаны на 1 500 м². N8 выбирают, когда нужно собирать траву и автоматически выгружать её. У M9 Pro важное отличие в сочетании LiDAR и RTK. Сравните, сколько места есть для манёвра и куда будет попадать скошенная трава.
+
+[N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/) · [M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/)
+
+### N8 GPS или N8 LiDAR?
+
+У обоих травосборник на 23 л с автоматической выгрузкой. При хорошем обзоре неба можно рассмотреть GPS с RTK и камерами. Если нет места под антенну и сад огорожен, начните с LiDAR. Уточните доступ к площадке сброса.
+
+[N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/) · [N8 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/)
+
+<a name="brands"></a>
+
+## Другие марки
+
+Сверяйте индекс модели, регион и условия измерения. Ссылки ведут на документацию производителей. Доступность и обслуживание в России уточняйте у продавца.
+
+### Segway Navimow i108 и Genie 600. Что означает площадь на упаковке?
+
+Для i108 в европейской таблице указаны 800 м² рекомендуемой и 960 м² максимальной площади, ширина среза 18 см. У Genie 600 указано до 900 м² и 20 см. При газоне 850 м² важно уточнить, сколько часов потребуется в неделю. Сравнение только максимальных цифр скроет разницу в методике.
+
+[Genie 600](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/) · [Производитель 1](https://navimow.segway.com/collections/robot-lawn-mower/products/navimow-i108)
+
+### Mammotion LUBA mini 2 AWD 1500 и M9 Pro. Как сравнить на склоне?
+
+Обе модели рассчитаны на 1 500 м². Для полноприводной LUBA mini 2 производитель заявляет до 80% внутри участка, для M9 Pro на российском сайте указано до 45%. Если замер даёт 55%, M9 Pro выходит за заявленный предел. Для LUBA отдельно уточните требования к границе и развороту.
+
+[M9 Pro](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/) · [Производитель 1](https://eu.mammotion.com/products/luba-mini-2-awd-1500?variant=49986661941525)
+
+### Dreame A1 Pro 2000 и Genie 1000. Нужна ли антенна?
+
+В версии A1 Pro 2000 используется лазерная система OmniSense. У Genie 1000 указана навигация RTK с четырьмя камерами. На газоне около 2 000 м² выбор зависит от возможности разместить антенну и от ориентиров вокруг лужайки. У A1 Pro есть варианты с разной площадью, проверьте индекс.
+
+[Genie 1000](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/) · [Производитель 1](https://ee.dreametech.com/en/products/dreame-roboticmower-a1-pro-2000) · [Производитель 2](https://global.dreametech.com/products/a1-pro)
+
+### ECOVACS GOAT O800 RTK и Genie 600. Пройдут ли между клумбами?
+
+В руководстве GOAT O800 RTK для узкого прохода требуется ширина более 75 см. Ровно 75 см этому условию не соответствует. Для Genie 600 в использованной карточке сопоставимый минимум не подтверждён. Если это решающий параметр, запросите проверку проезда по реальному маршруту.
+
+[Genie 600](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/) · [Производитель 1](https://site-static.ecovacs.com/upload/file/support/2025/02/20/085055_3629%24GOATO800RTKO1200RTK.pdf#page=23)
+
+### Husqvarna Automower 310 Mark II и M9 LiDAR. Как читать предел уклона?
+
+Для газона 1 000 м² у Husqvarna 310 Mark II указан уклон до 40% внутри и до 15% по краю. У M9 LiDAR заявлен максимум 45%, отдельный предел у границы в карточке не указан. Если крутой участок заканчивается забором, сравните допустимый уклон именно у границы.
+
+[M9 LiDAR](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/) · [Производитель 1](https://www.husqvarna.com/uk/support/robotic-lawn-mowers/automower-310-mark-ii/)
+
+<a name="time"></a>
+
+## Время и расходы
+
+### Сколько выходных можно освободить за сезон?
+
+При 3–4 часах на один ручной покос и двух покосах в неделю за 20 недель набирается 120–160 часов. Если на уход за роботом и подрезку краёв остаётся час в неделю, освобождается 100–140 часов. Это пример для одного участка. Подставьте свои цифры в калькулятор.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/)
+
+### Как узнать расход электричества?
+
+Запишите разницу показаний счётчика, который учитывает только питание системы, за обычную неделю. Умножьте кВт·ч за неделю на число недель и тариф. Если питание базы остаётся включённым вне сезона, добавьте эти расходы отдельно. Ёмкость аккумулятора не показывает расход из розетки.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/catalog/)
+
+### Что включить в расходы кроме покупки?
+
+В стартовую сумму включите доставку, монтаж и нужные аксессуары. За сезон посчитайте электричество, комплекты ножей, обслуживание и оставшуюся ручную работу. Для долгосрочного расчёта предусмотрите резерв на аккумулятор. Уточните совместимость по артикулу.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/accessories/)
+
+### Когда робот окупится по сравнению с садовником?
+
+Посчитайте оплату только тех выездов или работ, от которых сможете отказаться. Вычтите сезонные расходы на робота. Начальные вложения разделите на положительную разницу. При нулевой или отрицательной разнице денежной окупаемости по этой модели нет.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/install/)
+
+### А если я кошу самостоятельно?
+
+Сравните расходы на топливо, электричество и обслуживание старой косилки с затратами на робота. Сэкономленные часы учитывайте отдельно. Если вы по-прежнему используете обычную косилку для первого покоса, её содержание частично сохранится.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/catalog/)
+
+<a name="company"></a>
+
+## ANTHBOT Россия
+
+### Кто поможет от выбора модели до первого запуска?
+
+Команда ANTHBOT Россия поставляет роботов, консультирует по выбору и организует установку. Для подбора подготовьте площадь травы, схему зон, виды узких мест и информацию о приёме спутников. Уточните возможность выезда в ваш регион.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/install/)
+
+### Что уточнить при покупке у дилера?
+
+Найдите продавца в списке партнёров и сверьте полное название версии. Сохраните подтверждение покупки. На сайте есть отдельная форма проверки серийного номера. Уточните у продавца, кто принимает устройство на обслуживание и как организуется пересылка.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/partners/) · [ANTHBOT Россия](https://anthbotrussia.ru/verify/)
+
+### Куда обратиться после гарантии?
+
+Напишите в поддержку и укажите модель, симптом и точный код. Уточните стоимость диагностики, доступность детали и условия отправки до пересылки устройства. Наличие конкретной запчасти проверяйте на дату обращения.
+
+[ANTHBOT Россия](https://anthbotrussia.ru/support/) · [ANTHBOT Россия](https://anthbotrussia.ru/accessories/)
+
+<a name="cases"></a>
 
 ## Примеры из канала
 
-### [Можно ли уехать на неделю и оставить газон роботу?](https://t.me/Anthbot_Russia/41)
+### Можно ли уехать на неделю и оставить газон роботу?
 
 В канале показан участок с несколькими зонами, где Genie 1000 косил неделю. У дорожки специально оставили нескошенную полоску для сравнения. Перед отъездом проверьте на своём участке переходы между зонами и возврат на зарядку. · 07.07.2025
 
-### [Genie 1000 поехал к базе посреди покоса. Это нормально?](https://t.me/Anthbot_Russia/18)
+[Публикация](https://t.me/Anthbot_Russia/41)
+
+### Genie 1000 поехал к базе посреди покоса. Это нормально?
 
 При низком заряде косилка сама направляется к станции. В публикации есть пример такого возвращения. Если робот доехал, но зарядка не началась, посмотрите раздел ошибок по коду E301. · 19.06.2025
 
-### [Нужно ли убирать поливочный шланг?](https://t.me/Anthbot_Russia/36)
+[Публикация](https://t.me/Anthbot_Russia/18)
+
+### Нужно ли убирать поливочный шланг?
 
 Да. В демонстрации Genie заметил шланг и распознал препятствие. На другом участке трава может скрыть шланг, поэтому лучше убрать его до выезда косилки. · 30.06.2025
 
-### [Будет ли Pion 1000 каждый раз ехать вдоль провода к базе?](https://t.me/Anthbot_Russia/37)
+[Публикация](https://t.me/Anthbot_Russia/36)
+
+### Будет ли Pion 1000 каждый раз ехать вдоль провода к базе?
 
 Кабель задаёт границы газона. При возвращении на зарядку Pion 1000 может срезать путь через участок. Поэтому движение поперёк газона само по себе не указывает на неисправность. · 01.07.2025
 
-### [В пробном запуске M5 LiDAR работал на большом газоне. Можно ли брать его на 8 соток?](https://t.me/Anthbot_Russia/90)
+[Публикация](https://t.me/Anthbot_Russia/37)
+
+### В пробном запуске M5 LiDAR работал на большом газоне. Можно ли брать его на 8 соток?
 
 В канале описан тест на участке больше рекомендованного. В карточке M5 LiDAR указано до 500 м². Если все 8 соток заняты газоном, для регулярной стрижки 800 м² сравните M9 и Genie 600. · 09.04.2026
 
-### [Как подобрать навес к зарядной станции?](https://t.me/Anthbot_Russia/97)
+[Публикация](https://t.me/Anthbot_Russia/90)
+
+### Как подобрать навес к зарядной станции?
 
 Для серий M и N в публикации показан общий вариант навеса. Для Genie указан отдельный универсальный навес внутри этой серии. Перед заказом сверьте серию и крепление своей базы с карточкой аксессуара. · 10.07.2026
 
-### [Что даёт M9 Pro сочетание LiDAR и RTK?](https://t.me/Anthbot_Russia/100)
+[Публикация](https://t.me/Anthbot_Russia/97)
+
+### Что даёт M9 Pro сочетание LiDAR и RTK?
 
 Когда спутниковый сигнал пропадает, M9 Pro может ориентироваться по LiDAR. Если на участке часто теряется RTK, обсудите с установщиком именно эту версию. У M9 GPS и M9 LiDAR другая конфигурация навигации. · 26.07.2026
 
+[Публикация](https://t.me/Anthbot_Russia/100)
+
+<a name="news"></a>
+
 ## Анонсы
 
-### [У какой модели есть выдвижной триммер для полосы у забора?](https://t.me/Anthbot_Russia/103)
+### У какой модели есть выдвижной триммер для полосы у забора?
 
 В анонсе R7 показана система EdgeEase. Триммер выдвигается за корпус, чтобы подрезать траву у препятствий. Канал назвал апрель 2027 года плановым сроком начала продаж. Срок поставок в Россию уточняйте отдельно. · 02.12.2026
 
+[Публикация](https://t.me/Anthbot_Russia/103)
+
+<a name="video"></a>
+
 ## Видео Genie
 
-### [1. Установка станции · 00:33 из 04:24](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=33)
+### 1. Установка станции · 00:33 из 04:24
 
 Проверьте высоту травы. Перед первой поездкой укоротите её до 7 см или ниже.
 
-### [1. Установка станции · 01:39 из 04:24](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=99)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=33)
+
+### 1. Установка станции · 01:39 из 04:24
 
 На схеме показан открытый сектор неба 120° для антенны. Сравните с местом у своего дома.
 
-### [1. Установка станции · 02:45 из 04:24](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=165)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=99)
+
+### 1. Установка станции · 02:45 из 04:24
 
 Посмотрите, как поставить робот на контакты базы. В 03:29 показан пример неудачного места у стены.
 
-### [2. Первое включение · 00:23 из 02:57](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=23)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/xld/xldgphxphqdtgv8fkwfso0v0inrl53it.mp4#t=165)
+
+### 2. Первое включение · 00:23 из 02:57
 
 В окне добавления выберите найденную косилку.
 
-### [2. Первое включение · 01:01 из 02:57](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=61)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=23)
+
+### 2. Первое включение · 01:01 из 02:57
 
 На экране видны этапы Bluetooth, привязки и сетевого подключения. Если настройка остановилась, посмотрите, на каком шаге нет отметки.
 
-### [2. Первое включение · 01:54 из 02:57](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=114)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=61)
+
+### 2. Первое включение · 01:54 из 02:57
 
 После подключения откройте экран карты. При первом запуске она ещё пустая.
 
-### [3. Первые настройки · 00:41 из 05:08](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=41)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/ib5/ib5zg4j3mmfdlitrezawz6g28bmpb6fk.mp4#t=114)
+
+### 3. Первые настройки · 00:41 из 05:08
 
 Укажите дни недели для повторения задания.
 
-### [3. Первые настройки · 01:46 из 05:08](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=106)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=41)
+
+### 3. Первые настройки · 01:46 из 05:08
 
 В режиме «Не беспокоить» задайте начало и конец тихого периода и сохраните.
 
-### [3. Первые настройки · 04:16 из 05:08](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=256)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=106)
+
+### 3. Первые настройки · 04:16 из 05:08
 
 На экране параметров выберите число проходов, высоту в миллиметрах и направление полос. Показанные значения служат примером.
 
-### [4. Карта участка · 01:49 из 13:05](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=109)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/jbx/jbxwglgkluzssj8rp6rtpzpvdsdgprnf.mp4#t=256)
+
+### 4. Карта участка · 01:49 из 13:05
 
 Посмотрите, как вести робота вдоль края газона с помощью экранных джойстиков.
 
-### [4. Карта участка · 06:40 из 13:05](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=400)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=109)
+
+### 4. Карта участка · 06:40 из 13:05
 
 Сравните получившийся контур с реальной границей участка на экране телефона.
 
-### [4. Карта участка · 10:54 из 13:05](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=654)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=400)
+
+### 4. Карта участка · 10:54 из 13:05
 
 На карте виден второй участок с переходом. Проверьте, что переход проходит по доступному для робота пути.
 
-### [5. Запретные зоны · 00:29 из 03:41](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=29)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/syg/syg5xnb2yedxmvkq6xjnixzmlffoi0eo.mp4#t=654)
+
+### 5. Запретные зоны · 00:29 из 03:41
 
 Откройте карту и найдите инструмент разметки запретной зоны.
 
-### [5. Запретные зоны · 01:16 из 03:41](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=76)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=29)
+
+### 5. Запретные зоны · 01:16 из 03:41
 
 Подведите косилку к началу контура. На экране видна кнопка создания зоны.
 
-### [5. Запретные зоны · 01:51 из 03:41](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=111)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=76)
+
+### 5. Запретные зоны · 01:51 из 03:41
 
 На примере куста показано, где проходит робот. В 02:22 посмотрите пример с деревом.
 
-### [6. Край газона · 00:58 из 07:13](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=58)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/1o2/1o2yqgtiscilj5stvwhc0mtuktfvm6dx.mp4#t=111)
+
+### 6. Край газона · 00:58 из 07:13
 
 Посмотрите, как проходит косилка рядом с мощением.
 
-### [6. Край газона · 02:30 из 07:13](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=150)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=58)
+
+### 6. Край газона · 02:30 из 07:13
 
 В редакторе границы выберите участок линии, который нужно изменить.
 
-### [6. Край газона · 04:39 из 07:13](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=279)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=150)
+
+### 6. Край газона · 04:39 из 07:13
 
 Сверьте выделенную зону с краем газона. В 06:00 показан проход у дорожки.
 
-### [7. Чистка перед зимой · 01:58 из 14:06](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=118)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/9kp/9kpsxfkycgdnekuzai28zj2z1rqdicpi.mp4#t=279)
+
+### 7. Чистка перед зимой · 01:58 из 14:06
 
 Осмотрите нижнюю часть выключенной косилки. Обратите внимание на налипшую траву у колёс.
 
-### [7. Чистка перед зимой · 09:12 из 14:06](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=552)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=118)
+
+### 7. Чистка перед зимой · 09:12 из 14:06
 
 Показан доступ к режущему узлу снизу. Сверьте конструкцию со своей моделью перед обслуживанием.
 
-### [7. Чистка перед зимой · 11:46 из 14:06](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=706)
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=552)
+
+### 7. Чистка перед зимой · 11:46 из 14:06
 
 Крупным планом показана область под снятой деталью диска. Порядок разборки проверьте в руководстве своей версии.
 
+[Смотреть видео](https://files-cdn.topradar.ru/iblock/asf/asfdhtplsgygzgwawwtg4tsdyiaiygw3.mp4#t=706)
+
+<a name="app"></a>
+
 ## Приложение
 
-### [Первое подключение](https://anthbotrussia.ru/faq/)
+### Первое подключение
 
 Установите ANTHBOT, включите режим сопряжения на роботе и выберите «Добавить устройство». Подключите Wi-Fi и задайте расписание.
 
-### [Удаление запретной зоны](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Удаление запретной зоны
 
 Откройте редактор запретных зон. Увеличьте карту, коснитесь нужной области и нажмите крестик.
 
-### [Работа без карты](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Работа без карты
 
 Без карты доступно ручное управление.
 
-### [Нужен ли интернет на участке?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Нужен ли интернет на участке?
 
 Wi-Fi нужен при запуске, для обновлений и удалённого контроля. Для повседневного кошения модели с RTK или LiDAR используют свою навигацию.
 
-### [Как запретить выезд в определённые часы?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Как запретить выезд в определённые часы?
 
 Задайте интервал в режиме «Не беспокоить».
 
-### [Нужно ли отмечать каждое растение?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Нужно ли отмечать каждое растение?
 
 Отдельную зону для каждого растения создавать необязательно. Настройки зависят от участка.
 
-### [Пропуски на редкой траве](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Пропуски на редкой траве
 
 Камера может воспринимать голую землю как препятствие.
 
-### [Трава между плитками](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Трава между плитками
 
 Даже плоскую плитку робот может распознать как препятствие.
 
-### [Край газона у дорожки](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Край газона у дорожки
 
 При записи карты ведите косилку по траве вплотную к дорожке. Затем откройте редактор границы и укажите точками, где и на сколько сантиметров разрешён выезд на ровную дорожку.
 
-### [Очередность зон](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Очередность зон
 
 В «Автозонах» выберите участки по очереди. Значок карандаша открывает параметры отдельной зоны.
 
-### [Направление полос](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Направление полос
 
 Ориентиром служат контактные штыри базы.
 
-### [Один или два прохода?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Один или два прохода?
 
 При X2 робот проходит газон в двух направлениях. Время работы примерно удваивается.
 
-### [Частота стрижки](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Частота стрижки
 
 В период быстрого роста травы сайт рекомендует ежедневный покос. Когда рост замедлится, сократите число выездов.
 
-### [Переходы между зонами](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Переходы между зонами
 
 По возможности проложите маршрут по газону.
 
-### [Режим обслуживания резака](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Режим обслуживания резака
 
 Диск опускается в нижнее положение для обслуживания. Порядок работ смотрите в инструкции модели.
 
-### [Возврат к старой прошивке](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Возврат к старой прошивке
 
 Обратитесь к дилеру и укажите серийный номер.
 
-### [Интеграция с умным домом](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Интеграция с умным домом
 
 На момент сбора данных FAQ сообщает, что интеграция пока недоступна.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="care"></a>
+
 ## Эксплуатация
 
-### [Сроки гарантии](https://anthbotrussia.ru/faq/)
+### Сроки гарантии
 
 По FAQ робот покрывается гарантией 24 месяца, аккумулятор и станция 12 месяцев, аксессуары и расходники 6 месяцев.
 
-### [Дети и животные](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Дети и животные
 
 При подъёме или столкновении датчики останавливают ножи. Не оставляйте детей и животных в зоне покоса.
 
-### [Зимнее хранение](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Зимнее хранение
 
 Очистите робота, зарядите батарею, отключите базу. Для хранения выберите сухое помещение от +5 °C.
 
-### [Как заряжается робот?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Как заряжается робот?
 
 Для подзарядки робот сам возвращается на базу.
 
-### [Датчик дождя](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Датчик дождя
 
 При обнаружении осадков робот приостанавливает покос. Затем едет на базу. Покос продолжается после дождя, когда трава подсохнет.
 
-### [Pion не возвращается на базу](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Pion не возвращается на базу
 
 Проверьте электропитание станции и состояние контактов. Осмотрите периметральный кабель на предмет обрыва. Перезапустите косилку в приложении. Если проблема осталась, напишите в поддержку.
 
-### [Когда менять ножи?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Когда менять ножи?
 
 При 3–4 покосах в неделю указано 2–3 месяца, при 1–2 покосах 4–6 месяцев. В другом ответе указано 1–2 месяца. Уточните срок для модели. Повреждённые ножи замените сразу.
 
-### [Укладка кабеля Pion](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Укладка кабеля Pion
 
 Наметьте периметр, закрепите провод с интервалом 50–70 см, подсоедините к базе и завершите настройку в приложении.
 
-### [Покос мокрой травы](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Покос мокрой травы
 
 Влажная трава может забить диск, а качество среза снижается.
 
-### [Куда девается трава?](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Куда девается трава?
 
 При мульчировании измельчённая трава остаётся на газоне. У N8 GPS в карточке отдельно указан сбор травы.
 
-### [Признаки затупления ножей](https://anthbotrussia.ru/faq/)
+[N8 GPS](https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/)
+
+### Признаки затупления ножей
 
 Рваные и желтеющие кончики травы указывают на необходимость проверки ножей.
 
-### [Ночной покос](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Ночной покос
 
 FAQ рекомендует избегать работы ночью даже при наличии фары.
 
-### [Защита от кражи](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Защита от кражи
 
 Доступ ограничивают привязка к учётной записи и PIN-код.
 
-### [Игрушки на участке](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Игрушки на участке
 
 Уберите мелкие предметы до начала работы. Камера может их пропустить.
 
-### [Мойка водой](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Мойка водой
 
 В FAQ разрешено промывать только режущий диск при положении камерами вверх. Мойка высокого давления запрещена. Сверьтесь с инструкцией модели.
 
-### [Подвижность ножей](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Подвижность ножей
 
 Свободный поворот лезвий на креплениях предусмотрен конструкцией.
 
-### [Самостоятельная замена батареи](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Самостоятельная замена батареи
 
 FAQ допускает замену съёмной батареи. Порядок зависит от модели.
 
-### [После зимы нет запуска](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### После зимы нет запуска
 
 Возможна глубокая разрядка аккумулятора. В FAQ рекомендуют хотя бы раз подзарядить батарею за зиму.
 
-### [Высокие сорняки](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Высокие сорняки
 
 Косилка рассчитана на регулярную стрижку уже подготовленного газона.
 
-### [Что означает код на дисплее?](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Что означает код на дисплее?
 
 Введите код целиком в поле поиска, например E305. Перед осмотром ножей выключите косилку по инструкции. Если ошибка повторяется, отправьте в поддержку модель, код и фото экрана.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="rtk"></a>
+
 ## Спутниковая навигация
 
-### [Вторая станция RTK](https://anthbotrussia.ru/faq/)
+### Вторая станция RTK
 
 Согласно FAQ, поддерживается одна антенна.
 
-### [Разница между GPS и RTK](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Разница между GPS и RTK
 
 GPS даёт данные со спутников, а RTK корректирует позицию.
 
-### [Мигает GPS или горит красный индикатор RTK](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### Мигает GPS или горит красный индикатор RTK
 
 Проверьте обзор неба. Сайт советует оставить от высоких стен и заборов минимум 3 м, поднять антенну, перезапустить базу и робота, подключить Wi-Fi.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="errors"></a>
+
 ## Ошибки
 
-### [E101](https://anthbotrussia.ru/faq/)
+### E101
 
 Слабый или отсутствующий сигнал RTK. Перезапустите станцию RTK.
 
-### [E102](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E102
 
 Проверьте питание и препятствия на пути сигнала RTK.
 
-### [E103](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E103
 
 Помехи RTK или сбой калибровки. Проверьте зелёный индикатор и перезапустите устройство.
 
-### [E104](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E104
 
 Нет сопряжения LoRa. Проверьте порядок подключения в инструкции.
 
-### [E201](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E201
 
 Датчик столкновения. Проверьте верхнюю крышку.
 
-### [E202](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E202
 
 Ошибка IMU. Перезапустите на ровной поверхности.
 
-### [E203](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E203
 
 Проверьте чистоту датчика дождя.
 
-### [E204](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E204
 
 Подъём или застревание. Верните на ровную площадку.
 
-### [E205](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E205
 
 Повреждение или неверное крепление лезвий. Требуется проверка.
 
-### [E301](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E301
 
 Зарядка не началась. Проверьте подъезд к базе и чистоту контактов.
 
-### [E302](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E302
 
 Застревание. Проверьте разметку запретных зон и высоту травы.
 
-### [E303](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E303
 
 Старт на склоне или наклон базы. Проверьте горизонтальность площадки.
 
-### [E304](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E304
 
 Сбой позиционирования. Перезапустите робота на базе.
 
-### [E305](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E305
 
 Пропадает RTK. Проверьте границы рабочей зоны и препятствия для сигнала.
 
-### [E306](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E306
 
 Выход за границу. Верните на газон, проверьте карту.
 
-### [E400](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E400
 
 Мотор левого колеса. Возможна блокировка.
 
-### [E410](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E410
 
 Мотор правого колеса. Возможна блокировка.
 
-### [E420](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E420
 
 Привод изменения высоты. Проверьте, не забит ли механизм.
 
-### [E430](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E430
 
 Привод ножей. Возможна блокировка диска.
 
-### [E501](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E501
 
 Сбой зарядки. Повторите зарядку.
 
-### [E502](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E502
 
 Слишком жарко. Дождитесь снижения температуры до допустимой.
 
-### [E503](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E503
 
 Слишком холодно. В FAQ указан рабочий диапазон 0–40 °C.
 
-### [E601](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E601
 
 Передняя левая камера. Загрязнение оптики. Очистите объектив.
 
-### [E602](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E602
 
 Передняя правая камера. Загрязнение оптики. Очистите объектив.
 
-### [E603](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E603
 
 Левая камера. Загрязнение оптики. Очистите объектив.
 
-### [E604](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E604
 
 Правая камера. Загрязнение оптики. Очистите объектив.
 
-### [E605](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E605
 
 Передняя левая камера. Сбой запуска модуля. Перезапустите косилку.
 
-### [E606](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E606
 
 Передняя правая камера. Сбой запуска модуля. Перезапустите косилку.
 
-### [E607](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E607
 
 Левая камера. Сбой запуска модуля. Перезапустите косилку.
 
-### [E608](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E608
 
 Правая камера. Сбой запуска модуля. Перезапустите косилку.
 
-### [E700](https://anthbotrussia.ru/faq/)
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+### E700
 
 Защитная остановка после нажатия STOP или подъёма робота. Уточните причину до возобновления работы.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/faq/)
+
+<a name="support"></a>
+
 ## Поддержка
 
-### [Обращение в сервис](https://anthbotrussia.ru/support/)
+### Обращение в сервис
 
 info@anthbotrussia.ru • ежедневно с 10 до 20 часов. Приложите подтверждение покупки. Заявленный срок ответа до суток.
 
-### [Руководства Genie и Pion](https://anthbotrussia.ru/support/)
+[ANTHBOT Россия](https://anthbotrussia.ru/support/)
+
+### Руководства Genie и Pion
 
 Внизу страницы поддержки для каждой серии есть краткая и полная инструкции.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/support/)
+
+<a name="service"></a>
+
 ## Услуги
 
-### [Выездная установка](https://anthbotrussia.ru/install/)
+### Выездная установка
 
 Специалист устанавливает базу, настраивает антенну и RTK для соответствующих моделей, подключает приложение, размечает зоны и проводит пробный запуск.
 
-### [Коллективный заказ](https://anthbotrussia.ru/cooperative/)
+[ANTHBOT Россия](https://anthbotrussia.ru/install/)
+
+### Коллективный заказ
 
 Для 5–10 роботов заявлена скидка 7%, для 10–20 указано 10%, от 21 действует 15%. Для 10 единиц условия пересекаются. Подтвердите скидку перед расчётом.
 
-### [Демонстрация](https://anthbotrussia.ru/cooperative/)
+[ANTHBOT Россия](https://anthbotrussia.ru/cooperative/)
+
+### Демонстрация
 
 В Москве и Московской области можно заказать показ нескольких моделей на объекте.
 
-### [Где купить](https://anthbotrussia.ru/partners/)
+[ANTHBOT Россия](https://anthbotrussia.ru/cooperative/)
+
+### Где купить
 
 На странице перечислены ТопРадар, Gazon Robots, яРобот, Рыболов, 7 центов, Первый Туристический, Ozon, Wildberries и Яндекс Маркет.
 
-### [Серийный номер](https://anthbotrussia.ru/verify/)
+[ANTHBOT Россия](https://anthbotrussia.ru/partners/)
+
+### Серийный номер
 
 Проверить номер можно через форму на сайте ANTHBOT Россия.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/verify/)
+
+<a name="accessories"></a>
+
 ## Аксессуары
 
-### [Набор лезвий/ножей для газонокосилок Anthbot (15шт)](https://anthbotrussia.ru/product/lezviya-dlya-gazonokosilok-anthbot/)
+### Набор лезвий/ножей для газонокосилок Anthbot (15шт)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/lezviya-dlya-gazonokosilok-anthbot/)
 
-### [Гараж для робота-косилки ANTHBOT (MGA03)](https://anthbotrussia.ru/product/garazh-dlya-robota-kosilki-anthbot/)
+### Гараж для робота-косилки ANTHBOT (MGA03)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/garazh-dlya-robota-kosilki-anthbot/)
 
-### [Защитный навес зарядной станции ANTHBOT для M, N серии](https://anthbotrussia.ru/product/zashitnyj-naves-dlya-zaryadnoj-stancii-anthbot-m5-m9-genie/)
+### Защитный навес зарядной станции ANTHBOT для M, N серии
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/zashitnyj-naves-dlya-zaryadnoj-stancii-anthbot-m5-m9-genie/)
 
-### [Комплект для настенного крепления RTK Anthbot](https://anthbotrussia.ru/product/komplekt-dlya-nastennogo-krepleniya-rtk-anthbot/)
+### Комплект для настенного крепления RTK Anthbot
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/komplekt-dlya-nastennogo-krepleniya-rtk-anthbot/)
 
-### [Кабель удлинитель RTK антенны для Anthbot серии Genie 10 м.](https://anthbotrussia.ru/product/kabel-udlinitel-antenny-rtk-anthbot-genie-10-m/)
+### Кабель удлинитель RTK антенны для Anthbot серии Genie 10 м.
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/kabel-udlinitel-antenny-rtk-anthbot-genie-10-m/)
 
-### [Комплект лезвий для Anthbot Pion 1000 (3 шт.)](https://anthbotrussia.ru/product/komplekt-lezviy-dlya-anthbot-pion-1000-3-sht-/)
+### Комплект лезвий для Anthbot Pion 1000 (3 шт.)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/komplekt-lezviy-dlya-anthbot-pion-1000-3-sht-/)
 
-### [Пластиковый диск для газонокосилок Anthbot Genie/М5/М9](https://anthbotrussia.ru/product/plastikovyy-disk-dlya-gazonokosilok-anthbot-genie/)
+### Пластиковый диск для газонокосилок Anthbot Genie/М5/М9
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/plastikovyy-disk-dlya-gazonokosilok-anthbot-genie/)
 
-### [GPS антенна для газонокосилок Anthbot Genie](https://anthbotrussia.ru/product/gps-antenna-dlya-gazonokosilok-anthbot-genie/)
+### GPS антенна для газонокосилок Anthbot Genie
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/gps-antenna-dlya-gazonokosilok-anthbot-genie/)
 
-### [Переднее колесо для робота-газонокосилки ANTHBOT Genie](https://anthbotrussia.ru/product/perednee-koleso-dlya-robota-gazonokosilki-anthbot-genie/)
+### Переднее колесо для робота-газонокосилки ANTHBOT Genie
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/perednee-koleso-dlya-robota-gazonokosilki-anthbot-genie/)
 
-### [Кабель питания 10м. для роботов Anthbot Genie/M/N-серии](https://anthbotrussia.ru/product/kabel-pitaniya-10m-dlya-robotov-anthbot-geniemn-serii/)
+### Кабель питания 10м. для роботов Anthbot Genie/M/N-серии
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/kabel-pitaniya-10m-dlya-robotov-anthbot-geniemn-serii/)
 
-### [Зарядная станция для Anthbot Genie 800/1000/3000 (комплект)](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-genie/)
+### Зарядная станция для Anthbot Genie 800/1000/3000 (комплект)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-genie/)
 
-### [Блок питания для роботов-газонокосилок Anthbot Genie 1000/3000 (3 A)](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-genie-anthbot/)
+### Блок питания для роботов-газонокосилок Anthbot Genie 1000/3000 (3 A)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-genie-anthbot/)
 
-### [Кабель периметра 180 м. для Anthbot Pion 1000](https://anthbotrussia.ru/product/kabel-perimetra-180-m-dlya-anthbot-pion-1000/)
+### Кабель периметра 180 м. для Anthbot Pion 1000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/kabel-perimetra-180-m-dlya-anthbot-pion-1000/)
 
-### [Аккумулятор ANTHBOT для Genie 1000](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-serii-genie/)
+### Аккумулятор ANTHBOT для Genie 1000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-serii-genie/)
 
-### [Зарядная станция для Anthbot PION 1000](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-pion-1000/)
+### Зарядная станция для Anthbot PION 1000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-pion-1000/)
 
-### [Зарядная станция для Anthbot Genie Solo 800/1000/3000 (без адаптера)](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-genie-800-1000-3000-/)
+### Зарядная станция для Anthbot Genie Solo 800/1000/3000 (без адаптера)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/zaryadnaya-stantsiya-dlya-anthbot-genie-800-1000-3000-/)
 
-### [Оригинальный аккумулятор 2500Mah для Anthbot M5/Pion](https://anthbotrussia.ru/product/originalnyy-akkumulyator-2500mah-dlya-anthbot-pion-1000/)
+### Оригинальный аккумулятор 2500Mah для Anthbot M5/Pion
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/originalnyy-akkumulyator-2500mah-dlya-anthbot-pion-1000/)
 
-### [Оригинальный блок питания для Anthbot M серия/GENIE 800 (2 A)](https://anthbotrussia.ru/product/originalnyy-blok-pitaniya-dlya-anthbot-m5-m9/)
+### Оригинальный блок питания для Anthbot M серия/GENIE 800 (2 A)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/originalnyy-blok-pitaniya-dlya-anthbot-m5-m9/)
 
-### [Набор из 2-ух акб для ANTHBOT Genie 3000](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-genie-3000/)
+### Набор из 2-ух акб для ANTHBOT Genie 3000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-genie-3000/)
 
-### [Пластиковый диск для газонокосилок Anthbot PION 1000](https://anthbotrussia.ru/product/plastikovyy-disk-dlya-gazonokosilok-anthbot-pion-1000/)
+### Пластиковый диск для газонокосилок Anthbot PION 1000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/plastikovyy-disk-dlya-gazonokosilok-anthbot-pion-1000/)
 
-### [Блок питания для RTK антенны роботов-газонокосилок Anthbot Genie](https://anthbotrussia.ru/product/blok-pitaniya-dlya-rtk-antenny-robotov-gazonokosilok-genie-anthbot/)
+### Блок питания для RTK антенны роботов-газонокосилок Anthbot Genie
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-rtk-antenny-robotov-gazonokosilok-genie-anthbot/)
 
-### [Дефлектор мешок для мульчирования травы ANTHBOT N8](https://anthbotrussia.ru/product/deflektor-meshok-dlya-mulchirovaniya-travy-anthbot-n8/)
+### Дефлектор мешок для мульчирования травы ANTHBOT N8
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/deflektor-meshok-dlya-mulchirovaniya-travy-anthbot-n8/)
 
-### [Травосборник для робота-газонокосилки ANTHBOT N8](https://anthbotrussia.ru/product/travosbornik-dlya-robota-gazonokosilki-anthbot-n8/)
+### Травосборник для робота-газонокосилки ANTHBOT N8
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/travosbornik-dlya-robota-gazonokosilki-anthbot-n8/)
 
-### [Колесо заднее для робота-газонокосилки ANTHBOT Genie, 1 шт.](https://anthbotrussia.ru/product/koleso-zadnee-dlya-robota-gazonokosilki-anthbot-genie-1-sht/)
+### Колесо заднее для робота-газонокосилки ANTHBOT Genie, 1 шт.
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/koleso-zadnee-dlya-robota-gazonokosilki-anthbot-genie-1-sht/)
 
-### [Фартук диска с лезвиями для робота-газонокосилки ANTHBOT Genie](https://anthbotrussia.ru/product/fartuk-diska-s-lezviyami-dlya-robota-gazonokosilki-anthbot-genie/)
+### Фартук диска с лезвиями для робота-газонокосилки ANTHBOT Genie
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/fartuk-diska-s-lezviyami-dlya-robota-gazonokosilki-anthbot-genie/)
 
-### [Оригинальный аккумулятор 9200 мА·ч для робота-газонокосилки ANTHBOT N8](https://anthbotrussia.ru/product/originalnyy-akkumulyator-9200-ma-ch-dlya-robota-gazonokosilki-anthbot-n8/)
+### Оригинальный аккумулятор 9200 мА·ч для робота-газонокосилки ANTHBOT N8
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/originalnyy-akkumulyator-9200-ma-ch-dlya-robota-gazonokosilki-anthbot-n8/)
 
-### [Блок питания для зарядной станции ANTHBOT N8 (4 А)](https://anthbotrussia.ru/product/blok-pitaniya-dlya-zaryadnoj-stancii-anthbot-n8-42-v-4-a/)
+### Блок питания для зарядной станции ANTHBOT N8 (4 А)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-zaryadnoj-stancii-anthbot-n8-42-v-4-a/)
 
-### [Навес от дождя ANTHBOT](https://anthbotrussia.ru/product/naves-ot-dozhdya-anthbot/)
+### Навес от дождя ANTHBOT
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/naves-ot-dozhdya-anthbot/)
 
-### [Комплект лезвий для Anthbot Genie (5 шт.)](https://anthbotrussia.ru/product/komplekt-lezviy-dlya-anthbot-genie-5-sht/)
+### Комплект лезвий для Anthbot Genie (5 шт.)
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/komplekt-lezviy-dlya-anthbot-genie-5-sht/)
 
-### [Аккумулятор ANTHBOT для Genie 600](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-genie-600/)
+### Аккумулятор ANTHBOT для Genie 600
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/akkumulyator-anthbot-dlya-genie-600/)
 
-### [Блок питания для роботов-газонокосилок Anthbot Pion](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-anthbot-pion-/)
+### Блок питания для роботов-газонокосилок Anthbot Pion
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-anthbot-pion-/)
 
-### [Блок питания для робота-газонокосилки Anthbot Genie 3000](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-anthbot-genie-3000/)
+### Блок питания для робота-газонокосилки Anthbot Genie 3000
 
+Сверьте совместимость с вашей версией робота в карточке.
 
+[ANTHBOT Россия](https://anthbotrussia.ru/product/blok-pitaniya-dlya-robotov-gazonokosilok-anthbot-genie-3000/)
