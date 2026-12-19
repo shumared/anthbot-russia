@@ -10,6 +10,8 @@
 #picker label{display:block;min-width:0}#picker input,#picker select{font-size:16px;background:white}#picker small{display:block;font-size:14px;font-weight:400;margin-bottom:6px}#picker .flags8,#picker .buttons8{display:flex;flex-wrap:wrap;gap:8px 16px;margin:15px 0}#picker .flags8 label{display:flex;gap:8px;align-items:center;cursor:pointer}#picker input[type=checkbox]{width:20px;height:20px;accent-color:#12624c;flex:none}
 #picker button{margin:0;max-width:100%;white-space:normal}#picker .pale8{background:#eef3e9}#picker .pale8:hover{background:#dde8d9}#answer8{background:#edf5e6;border-radius:15px;padding:22px;scroll-margin:15px}#answer8:focus{outline:2px solid #59875f}#answer8 a{font-weight:650;display:inline-block;margin:6px 0}#rec8 h3{font-size:25px;line-height:1.2;margin:0 0 10px}#rec8 .alert8{background:#fff6df;padding:12px;border-radius:9px;color:#6b4014}#timing8,.advice8{border-top:1px solid #cadaC4;margin-top:22px;padding-top:6px}#picker .zones8,#picker #measured8 .fields8{grid-template-columns:repeat(3,minmax(0,1fr))}#picker .zones8 div{background:#f4f6ef;padding:15px;border-radius:12px}#picker .zones8{margin:18px 0}#result8:not(:empty){padding:14px;margin-bottom:12px;background:#123f34;color:white;border-radius:10px}#picker [hidden]{display:none}
 @media(max-width:720px){#picker .fields8,#picker .zones8,#picker #measured8 .fields8{grid-template-columns:1fr;gap:8px}#answer8{padding:14px}#picker button{width:100%}#picker select{padding-left:6px;font-size:16px}}
+#stats9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}#stats9 div{padding:13px;background:white;border-radius:10px}#stats9 b{display:block;font-size:clamp(18px,2.5vw,24px);color:#13543f}#stats9 span{font-size:14px}#result8 b{display:block;font-size:20px}#result8 p{margin-bottom:0}#picker #timing8 small{margin:12px 0}#picker #timing8 .alert8{background:#fff5d9;padding:12px;border-radius:9px}
+@media(max-width:570px){#stats9{grid-template-columns:1fr}#stats9 div{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:8px;padding:9px 12px}#stats9 b{white-space:nowrap}}
 </style>
 <header><b>ANTHBOT Россия</b><a href="index.html#models">Каталог и справочник ↗</a></header><main><section id="picker">
 <div class="tag8">Подбор по участку</div>
@@ -23,7 +25,7 @@
 <label>Сколько зон косить?<input id="lZones" type="number" min="1" step="1" required value="1" inputmode="numeric"><small>Сложите площадь всех зон в первом поле.</small></label>
 <label>Проезд между зонами<select id="lPath"><option value="clear">Свободный или зона одна</option><option value="test">Есть дорожка или узкий проход</option><option value="none">Проезда нет, ступени или забор</option></select></label>
 <label>Самый крутой склон<select id="lSlope"><option value="flat">Ровно или небольшой уклон</option><option value="test">Крутой, у края или не измерял</option><option value="over">Больше 24° (примерно 45%)</option></select></label>
-<label>Сколько часов в день доступно?<input id="lHours" type="number" value="8" step="any" min="0.1" max="24" required inputmode="decimal"><small>Весь промежуток вместе с зарядками. Исключите полив и время, пока трава мокрая.</small></label>
+<label>Сколько часов в день можно косить?<input id="lHours" type="number" value="8" step="any" min="0.1" max="24" required inputmode="decimal"><small>Весь промежуток вместе с зарядками. Исключите полив и время, пока трава мокрая.</small></label>
 <label>Нужно собирать траву?<select id="lBag"><option value="no">Нет, достаточно мульчирования</option><option value="yes">Да, нужен травосборник</option></select></label>
 </div>
 <div class="flags8"><label><input type="checkbox" id="lPine">Под соснами падают шишки</label><label><input type="checkbox" id="lWater">Утром работает автополив</label></div>
@@ -32,19 +34,12 @@
 <div id="answer8" hidden tabindex="-1">
 <div id="rec8"></div>
 <div id="timing8">
-<h3>Успеет ли робот за два дня?</h3>
-<p id="target8"></p>
-<p>Для оценки замерьте один выезд выбранной модели на похожем газоне. Включите в него переходы, развороты и возврат на базу. Если замеров нет, можно разобрать условный пример.</p>
-<form id="measured8">
-<div class="fields8">
-<label>За выезд, м²<input type="number" min="0.1" step="any" inputmode="decimal" id="lCover" required></label>
-<label>Выезд, мин<input type="number" min="1" max="1440" step="any" id="lRun" required></label>
-<label>Зарядка, мин<input type="number" min="1" max="1440" step="any" id="lCharge" required></label>
-</div>
-<div class="buttons8"><button>Рассчитать цикл</button><button type="button" id="demo8" class="pale8">Пример 2 ч + 2 ч</button></div>
-</form>
+<h3>Сколько времени займёт покос</h3>
+<div id="stats9"><div><b id="run9"></b><span>На одном заряде</span></div><div><b id="charge9"></b><span>Зарядка</span></div><div><b id="cover9"></b><span>За один выезд</span></div></div>
 <div aria-live="polite" id="result8"></div>
-<small>В начале дня батарея полная. Одно непрерывное окно в день, скорость равномерная, ночью робот успевает зарядиться. Последняя зарядка после завершения покоса не учитывается. При разных расписаниях зон проверьте каждое окно отдельно.</small>
+<p id="load9"></p><p id="reserve9"></p><p id="alt9"></p>
+<small id="note9"></small>
+<small>В расчёте один проход в день по ещё не скошенной части газона. Робот начинает с полным аккумулятором. Учитываем паузы на зарядку между выездами. После последнего прохода заряжаться для завершения покоса уже не нужно. Если у зон разные расписания, проверьте, хватает ли времени для каждой.</small>
 </div>
 <a href="https://anthbotrussia.ru/support/">Обсудить план участка с поддержкой ↗</a>
 </div>
@@ -59,7 +54,7 @@
 <small>Советы установщика ANTHBOT Россия с опытом около пяти лет. Площадь, высоту среза и возможности настройки смотрите в карточке конкретной модели.</small>
 </div></section>
 </main><script>(()=>{
-const models=[{"name": "Genie 1000", "nav": "GPS + RTK + 4 камеры", "max": 20, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/", "z": null, "run": 120, "charge": null, "bag": false, "lid": false, "pro": false}, {"name": "Genie 3000", "nav": "GPS + RTK + 4 камеры", "max": 36, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/", "z": 30, "run": 240, "charge": 180, "bag": false, "lid": false, "pro": false}, {"name": "M5 LiDAR", "nav": "LiDAR + камеры", "max": 5, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/", "z": null, "run": null, "charge": null, "bag": false, "lid": true, "pro": false}, {"name": "Genie 800", "nav": "GPS + RTK + 4 камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/", "z": 20, "run": 100, "charge": 150, "bag": false, "lid": false, "pro": false}, {"name": "M9 GPS", "nav": "RTK + камеры", "max": 10, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/", "z": 20, "run": null, "charge": null, "bag": false, "lid": false, "pro": false}, {"name": "Genie 600", "nav": "GPS + RTK + 4 камеры", "max": 9, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/", "z": 20, "run": 60, "charge": 90, "bag": false, "lid": false, "pro": false}, {"name": "M9 Pro", "nav": "LiDAR + RTK + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/", "z": 30, "run": null, "charge": null, "bag": false, "lid": false, "pro": true}, {"name": "N8 LiDAR", "nav": "LiDAR + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/", "z": null, "run": 70, "charge": 80, "bag": true, "lid": true, "pro": false}, {"name": "N8 GPS", "nav": "RTK + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/", "z": null, "run": null, "charge": null, "bag": true, "lid": false, "pro": false}, {"name": "M9 LiDAR", "nav": "LiDAR + камеры", "max": 10, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/", "z": null, "run": 90, "charge": null, "bag": false, "lid": true, "pro": false}, {"name": "M5 RTK", "nav": "RTK + камеры", "max": 5, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/", "z": null, "run": null, "charge": null, "bag": false, "lid": false, "pro": false}];
+const models=[{"name": "Genie 1000", "nav": "GPS + RTK + 4 камеры", "max": 20, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/", "z": null, "run": 120, "charge": 120, "bag": false, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 6", "rate": 150}, {"name": "Genie 3000", "nav": "GPS + RTK + 4 камеры", "max": 36, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/", "z": 30, "run": 240, "charge": 200, "bag": false, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 8", "rate": 150}, {"name": "M5 LiDAR", "nav": "LiDAR + камеры", "max": 5, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/", "z": null, "run": 40, "charge": 60, "bag": false, "lid": true, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 18", "rate": 150}, {"name": "Genie 800", "nav": "GPS + RTK + 4 камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/", "z": 20, "run": 100, "charge": 150, "bag": false, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 4", "rate": 150}, {"name": "M9 GPS", "nav": "RTK + камеры", "max": 10, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/", "z": 20, "run": 90, "charge": 90, "bag": false, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 14", "rate": 150}, {"name": "Genie 600", "nav": "GPS + RTK + 4 камеры", "max": 9, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/", "z": 20, "run": 60, "charge": 90, "bag": false, "lid": false, "pro": false, "source": "ANTHBOT Россия, карточка Genie 600", "rate": 150}, {"name": "M9 Pro", "nav": "LiDAR + RTK + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/", "z": 30, "run": 90, "charge": 90, "bag": false, "lid": false, "pro": true, "source": "Каталог ANTHBOT Россия, стр. 16", "rate": 150}, {"name": "N8 LiDAR", "nav": "LiDAR + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/", "z": null, "run": 90, "charge": 80, "bag": true, "lid": true, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 24", "rate": 135}, {"name": "N8 GPS", "nav": "RTK + камеры", "max": 15, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/", "z": null, "run": 90, "charge": 80, "bag": true, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 26", "rate": 135}, {"name": "M9 LiDAR", "nav": "LiDAR + камеры", "max": 10, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/", "z": null, "run": 90, "charge": 90, "bag": false, "lid": true, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 12", "rate": 150}, {"name": "M5 RTK", "nav": "RTK + камеры", "max": 5, "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/", "z": null, "run": 40, "charge": 60, "bag": false, "lid": false, "pro": false, "source": "Каталог ANTHBOT Россия, стр. 20", "rate": 150}];
 function choose(x){
  const large=x.a>=10,hard=x.hard||x.z>1||x.path==='test',tight=x.h<6,shade=x.sky==='shade',hybrid=x.sky==='mix'||(large&&shade);
  if(x.path==='none')return {stop:'Между зонами нет проезда. Один робот не сможет сам перейти из одной в другую. Рассчитайте каждую изолированную часть отдельно или организуйте безопасный переход.'};
@@ -85,30 +80,44 @@ function choose(x){
  const m=pool[0],alt=pool.slice(1).find(n=>n.max>m.max&&!(x.sky==='open'&&n.lid)&&!(shade&&!large&&!n.lid&&!n.pro));
  return {m,alt,large,hard,tight,shade,hybrid}
 }
-function cycle(a,h,cover,run,charge){
- const w=h*60,full=Math.floor(w/(run+charge)),minutes=full*run+Math.min(run,w-full*(run+charge)),capacity=minutes*cover/run;
- const days=Math.max(1,Math.ceil(a/capacity-1e-9)),last=(a-capacity*(days-1))/cover*run,waits=Math.max(0,Math.ceil(last/run-1e-9)-1);
- return {days,capacity,last:last+waits*charge,overnight:1440-w<charge}
+function estimate(m,x,factor=1){
+ const run=m.run*factor,charge=m.charge,day=x.h*60,area=x.a*100,rate=m.rate/60;
+ let left=area/rate,days=0,wait=0,first=0,last=0,trips=0;
+ while(left>1e-8&&days<10000){
+  days++;let t=wait,active=0;
+  while(t<day-1e-8&&left>1e-8){
+   let cut=Math.min(left,run,day-t);
+   active+=cut;left-=cut;t+=cut;trips++;last=t;
+   if(left>1e-8)t+=charge
+  }
+  if(days===1)first=active*rate;
+  wait=Math.max(0,t-1440)
+ }
+ return {days,first,last:Math.ceil(last-1e-7),trips,cover:run*rate}
 }
-const $8=id=>document.getElementById(id),val=k=>$8('l'+k).value,num=k=>+val(k),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1}),form=$8('lawn'),answer=$8('answer8'),rec=$8('rec8'),test=$8('measured8'),result=$8('result8');
-let x,demo=false;
+function duration(n){let hours=Math.floor(n/60),mins=n%60;return [hours?hours+' ч':'',mins?mins+' мин':''].filter(Boolean).join(' ')}
+function daysText(n){return n+' '+(n%100>=11&&n%100<=14?'дней':n%10===1?'день':n%10>=2&&n%10<=4?'дня':'дней')}
+const $8=id=>document.getElementById(id),val=k=>$8('l'+k).value,num=k=>+val(k),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1}),form=$8('lawn'),answer=$8('answer8'),rec=$8('rec8'),result=$8('result8');
+let x;
 function add(t,tag='p',cls=''){let n=document.createElement(tag);n.textContent=t;n.className=cls;rec.append(n);return n}
 function warn(t){add(t,'p','alert8')}
 function draw(){
  x={a:num('Size'),z:num('Zones'),h:num('Hours'),sky:val('Sky'),hard:val('Shape')==='hard',slope:val('Slope'),bag:val('Bag')==='yes',path:val('Path')};
  const {m,alt,stop,large,hard,tight,shade,hybrid}=choose(x);
- answer.hidden=false;rec.replaceChildren();test.reset();result.textContent='';demo=false;
+ answer.hidden=false;rec.replaceChildren();result.textContent='';
  $8('timing8').hidden=!!stop;
  if(stop){add('Сначала уточним условия','h3');warn(stop)}
  else{
- add('Начните с ANTHBOT '+m.name,'h3');
+ const conflict=m.pro&&x.a>10;
+ add((conflict?'Уточните версию ANTHBOT ':'Начните с ANTHBOT ')+m.name,'h3');
+ if(conflict)warn('В каталоге M9 Pro указан предел 10 соток, на российском сайте 15. Перед покупкой уточните версию у продавца. Расчёт ниже относится к варианту с подходящей площадью.');
  add(fmt(x.a*100)+' м² газона · '+m.nav+' · по карточке до '+fmt(m.max*100)+' м²','b');
  if(large)add('От 10 соток оставляем только модели со спутниковой навигацией RTK, включая гибриды. На открытом пространстве лазеру может не хватать ориентиров у края газона.');
  if(m.pro)add('M9 Pro сочетает GPS/RTK, LiDAR и камеры. На открытой части работает спутниковая навигация, а около деревьев помогают ориентиры для LiDAR. Проверьте место для антенны.');
  else if(m.lid)add('Версия LiDAR использует постоянные ориентиры, например забор или стены. Проверьте, что они видны с дальнего края газона.');
  else add('Для RTK потребуется открытое место под антенну. Проверьте сигнал на дальнем краю и возле деревьев.');
  if(m.max===5)add('Для простой лужайки до 5 соток начинаем с компактной M5. Увеличивать площадь сверх этого предела не советуем из-за частых подзарядок.');
- if(m.max>x.a&&m.max>5&&!m.bag)add('Запас по заявленной площади составляет '+fmt((m.max-x.a)*100)+' м². По нему нельзя определить время полного покоса. Для этого ниже есть расчёт по выездам.');
+ if(!conflict&&m.max>x.a&&m.max>5&&!m.bag)add('Запас по заявленной площади составляет '+fmt((m.max-x.a)*100)+' м². По нему нельзя определить время полного покоса. Для этого ниже есть расчёт по выездам.');
  if(m.bag)add('N8 собирает траву. Выберите место выгрузки и включите поездки к нему в замер.');
  if(hybrid&&!m.pro)warn('Проверка на месте обязательна. Подходящий по площади, зонам и сбору травы гибрид в этой подборке не найден. Убедитесь, что сигнал устойчив под кронами.');
  if(shade&&large)warn('При плотных кронах убедитесь, что для антенны есть открытое небо. Если такого места нет, понадобится осмотр участка.');
@@ -121,20 +130,25 @@ function draw(){
  if($8('lWater').checked)add('Для газона с утренним поливом выберите только вечерние часы после высыхания травы. Сверьте длительность вечернего окна с расчётом.');
  if(($8('lPine').checked||$8('lWater').checked)&&x.z===1)add('Если эти условия относятся только к части газона, выделите её в отдельную зону и увеличьте число зон в форме.');
  const link=add('Характеристики '+m.name+' ↗','a');link.href=m.url;link.target='_blank';link.rel='noopener';
- if(alt){add('Если цикл затягивается, посмотрите также '+alt.name+' (до '+alt.max+' соток). '+(m.pro&&!alt.pro?'У этой альтернативы нет LiDAR, поэтому проверьте спутниковый сигнал.':''));const b=add('Сравнить с '+alt.name+' ↗','a');b.href=alt.url;b.target='_blank';b.rel='noopener'}
- const speed=x.a*100/x.h;
- $8('target8').textContent='За '+fmt(x.h)+' ч в день с учётом пауз нужно в среднем '+fmt(speed)+' м²/ч для полного круга за день или '+fmt(speed/2)+' м²/ч за два дня. '+(m.run?'Для '+m.name+' заявлено до '+m.run+' мин работы.'+(m.name==='N8 LiDAR'?' Это ориентир с полным травосборником.':'')+(m.charge?' Зарядка около '+m.charge+' мин.':''):'');
+ if(alt&&alt.pro&&x.a>10)warn('Перед выбором M9 Pro уточните площадь для вашей версии. В каталоге указано 10 соток, на сайте 15.');
+ if(alt){add('Можно также рассмотреть '+alt.name+' (до '+alt.max+' соток). '+(m.pro&&!alt.pro?'У этой альтернативы нет LiDAR, поэтому проверьте спутниковый сигнал.':''));const b=add('Сравнить с '+alt.name+' ↗','a');b.href=alt.url;b.target='_blank';b.rel='noopener'}
+ const r=estimate(m,x),short=estimate(m,x,.8);
+ $8('run9').textContent='≈ '+duration(m.run);
+ $8('charge9').textContent='≈ '+duration(m.charge);
+ $8('cover9').textContent='≈ '+fmt(r.cover)+' м²';
+ result.replaceChildren();
+ const title=document.createElement('b'),desc=document.createElement('p');
+ title.textContent='Весь газон за '+daysText(r.days)+' при графике '+duration(Math.round(x.h*60))+' в день';
+ desc.textContent='Выездов на весь газон: '+r.trips+'. '+(r.days>1?'В первый день около '+fmt(r.first)+' м². В последний день потребуется ':'Вместе с паузами потребуется ')+duration(r.last)+'. Если один полный день пропустить из-за дождя, получится '+daysText(r.days+1)+'.';
+ result.append(title,desc);
+ $8('load9').textContent='Время на одном заряде примерное. По ровному газону с однородной невысокой травой робот обычно проходит больше. На густой или смешанной траве и на подъёмах аккумулятор может разрядиться быстрее. Объезды клумб, развороты и переходы между зонами тоже сокращают площадь за выезд.'+(m.bag?' С полным травосборником и при частых поездках на выгрузку оставьте дополнительное время.':'');
+ $8('reserve9').textContent='Проверка с запасом. Если каждый выезд окажется на 20% короче ('+fmt(m.run*.8)+' мин), покос займёт '+daysText(short.days)+'. Это пример нагрузки, фактическая разница зависит от участка.';
+ $8('alt9').textContent=(r.days>3?'Для регулярного кошения это слишком долго. Увеличьте доступное время или разделите участок между роботами. ':r.days===3?'Три дня допустимы изредка. Лучше увеличить время для покоса. ':short.days>2?'При повышенной нагрузке можно не уложиться в два дня. ':'')+(alt?'Для сравнения, '+alt.name+' при том же графике потребует примерно '+daysText(estimate(alt,x).days)+'.':'');
+ $8('note9').textContent=m.source+'. Расчётный ориентир для ровного участка: '+m.rate+' м²/ч во время кошения. Площадь за выезд и срок покоса зависят от условий.';
  }
  answer.focus({preventScroll:true});answer.scrollIntoView({block:'start'})
 }
-function measure(){
- const r=cycle(x.a*100,x.h,num('Cover'),num('Run'),num('Charge'));
- result.textContent=(demo?'Условный пример, не прогноз для конкретной модели. ':'По вашим замерам. ')+(r.overnight?'Пауза между днями короче полной зарядки. Уменьшите дневное окно или замерьте полный многодневный цикл. За первый день получится до '+fmt(r.capacity)+' м².':'За день до '+fmt(r.capacity)+' м². Дней на весь газон: '+r.days+'. В последний день понадобится около '+Math.ceil(r.last-1e-8)+' мин с учётом пауз. '+['','Укладывается за день.','Укладывается в два дня.','Три дня допустимы лишь изредка.'][Math.min(3,r.days)]+' Если дождь заберёт один полный день, календарных дней потребуется '+(r.days+1)+'.');
- if(!r.overnight&&r.days>3)result.textContent=result.textContent.replace('Три дня допустимы лишь изредка.','Слишком долго. Увеличьте доступное время или проверьте более производительную модель.');
-}
 form.onsubmit=e=>{e.preventDefault();draw()};form.oninput=form.onreset=()=>{answer.hidden=true};
-test.onsubmit=e=>{e.preventDefault();measure()};test.oninput=()=>{demo=false;result.textContent=''};
-$8('demo8').onclick=()=>{$8('lCover').value=300;$8('lRun').value=120;$8('lCharge').value=120;demo=true;measure()};
 $8('example8').onclick=()=>{form.reset();$8('lSize').value=12;$8('lSky').value='mix';$8('lZones').value=3;$8('lPath').value='test';$8('lWater').checked=true;$8('lPine').checked=true;draw()};
 })();
 </script></html>

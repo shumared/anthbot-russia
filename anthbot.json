@@ -17,7 +17,11 @@
       "title": "Робот-газонокосилка ANTHBOT GENIE 1000 (GPS+RTK+4cam)",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "Genie"
+      "family": "Genie",
+      "runtime_min": 120,
+      "charge_min": 120,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 6"
     },
     {
       "kind": "Роботы",
@@ -30,7 +34,11 @@
       "title": "Робот-газонокосилка ANTHBOT GENIE 3000 (GPS+RTK+4cam)",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "Genie"
+      "family": "Genie",
+      "runtime_min": 240,
+      "charge_min": 200,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 8"
     },
     {
       "kind": "Роботы",
@@ -43,7 +51,11 @@
       "title": "Робот-газонокосилка ANTHBOT M5 LiDAR",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "M5"
+      "family": "M5",
+      "runtime_min": 40,
+      "charge_min": 60,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 18"
     },
     {
       "kind": "Роботы",
@@ -56,7 +68,11 @@
       "title": "Робот-газонокосилка ANTHBOT GENIE 800 (GPS+RTK+4cam)",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-800-gps-rtk-4cam/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "Genie"
+      "family": "Genie",
+      "runtime_min": 100,
+      "charge_min": 150,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 4"
     },
     {
       "kind": "Роботы",
@@ -69,7 +85,11 @@
       "title": "Робот-газонокосилка ANTHBOT M9 беспроводная с GPS и AI-навигацией",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "M9"
+      "family": "M9",
+      "runtime_min": 90,
+      "charge_min": 90,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 14"
     },
     {
       "kind": "Роботы",
@@ -82,7 +102,11 @@
       "title": "Робот-газонокосилка ANTHBOT GENIE 600 (GPS+RTK+4cam)",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-600-gps-rtk-4cam/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "Genie"
+      "family": "Genie",
+      "runtime_min": 60,
+      "charge_min": 90,
+      "rate_m2h": 150,
+      "timing_source": "ANTHBOT Россия, карточка Genie 600"
     },
     {
       "kind": "Роботы",
@@ -95,7 +119,11 @@
       "title": "Робот-газонокосилка ANTHBOT M9 Pro (LiDAR + RTK-GPS)",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "M9"
+      "family": "M9",
+      "runtime_min": 90,
+      "charge_min": 90,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 16"
     },
     {
       "kind": "Роботы",
@@ -108,7 +136,11 @@
       "title": "Робот-газонокосилка ANTHBOT PION 1000",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-pion-1000/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "Pion"
+      "family": "Pion",
+      "runtime_min": 70,
+      "charge_min": 80,
+      "rate_m2h": 90,
+      "timing_source": "ANTHBOT Россия, карточка Pion 1000"
     },
     {
       "kind": "Роботы",
@@ -121,7 +153,11 @@
       "title": "Робот-газонокосилка ANTHBOT N8 LiDAR",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "N8"
+      "family": "N8",
+      "runtime_min": 90,
+      "charge_min": 80,
+      "rate_m2h": 135,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 24"
     },
     {
       "kind": "Роботы",
@@ -134,7 +170,11 @@
       "title": "Робот-газонокосилка ANTHBOT N8 с GPS и автоматическим сбором травы",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "N8"
+      "family": "N8",
+      "runtime_min": 90,
+      "charge_min": 80,
+      "rate_m2h": 135,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 26"
     },
     {
       "kind": "Роботы",
@@ -147,7 +187,11 @@
       "title": "Робот-газонокосилка ANTHBOT M9 Lidar",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "M9"
+      "family": "M9",
+      "runtime_min": 90,
+      "charge_min": 90,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 12"
     },
     {
       "kind": "Роботы",
@@ -160,7 +204,11 @@
       "title": "Робот-газонокосилка ANTHBOT M5 с RTK навигацией и AI Vision",
       "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/",
       "source": "https://anthbotrussia.ru/catalog/",
-      "family": "M5"
+      "family": "M5",
+      "runtime_min": 40,
+      "charge_min": 60,
+      "rate_m2h": 150,
+      "timing_source": "Каталог ANTHBOT Россия, стр. 20"
     },
     {
       "kind": "Аксессуары",
@@ -2371,10 +2419,12 @@
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-1000-gpsrtk4cam/",
         "z": null,
         "run": 120,
-        "charge": null,
+        "charge": 120,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 6",
+        "rate": 150
       },
       {
         "name": "Genie 3000",
@@ -2383,10 +2433,12 @@
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-genie-3000-gps-rtk-4cam/",
         "z": 30,
         "run": 240,
-        "charge": 180,
+        "charge": 200,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 8",
+        "rate": 150
       },
       {
         "name": "M5 LiDAR",
@@ -2394,11 +2446,13 @@
         "max": 5,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-lidar/",
         "z": null,
-        "run": null,
-        "charge": null,
+        "run": 40,
+        "charge": 60,
         "bag": false,
         "lid": true,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 18",
+        "rate": 150
       },
       {
         "name": "Genie 800",
@@ -2410,7 +2464,9 @@
         "charge": 150,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 4",
+        "rate": 150
       },
       {
         "name": "M9 GPS",
@@ -2418,11 +2474,13 @@
         "max": 10,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-besprovodnaya-s-gps-i-ai-navigatsiey/",
         "z": 20,
-        "run": null,
-        "charge": null,
+        "run": 90,
+        "charge": 90,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 14",
+        "rate": 150
       },
       {
         "name": "Genie 600",
@@ -2434,7 +2492,9 @@
         "charge": 90,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "ANTHBOT Россия, карточка Genie 600",
+        "rate": 150
       },
       {
         "name": "M9 Pro",
@@ -2442,11 +2502,13 @@
         "max": 15,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-pro-lidar-rtk-gps/",
         "z": 30,
-        "run": null,
-        "charge": null,
+        "run": 90,
+        "charge": 90,
         "bag": false,
         "lid": false,
-        "pro": true
+        "pro": true,
+        "source": "Каталог ANTHBOT Россия, стр. 16",
+        "rate": 150
       },
       {
         "name": "N8 LiDAR",
@@ -2454,11 +2516,13 @@
         "max": 15,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-lidar/",
         "z": null,
-        "run": 70,
+        "run": 90,
         "charge": 80,
         "bag": true,
         "lid": true,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 24",
+        "rate": 135
       },
       {
         "name": "N8 GPS",
@@ -2466,11 +2530,13 @@
         "max": 15,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-n8-s-gps-i-avtomaticheskim-sborom-travy/",
         "z": null,
-        "run": null,
-        "charge": null,
+        "run": 90,
+        "charge": 80,
         "bag": true,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 26",
+        "rate": 135
       },
       {
         "name": "M9 LiDAR",
@@ -2479,10 +2545,12 @@
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m9-lidar/",
         "z": null,
         "run": 90,
-        "charge": null,
+        "charge": 90,
         "bag": false,
         "lid": true,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 12",
+        "rate": 150
       },
       {
         "name": "M5 RTK",
@@ -2490,11 +2558,13 @@
         "max": 5,
         "url": "https://anthbotrussia.ru/product/robot-gazonokosilka-anthbot-m5-rtk/",
         "z": null,
-        "run": null,
-        "charge": null,
+        "run": 40,
+        "charge": 60,
         "bag": false,
         "lid": false,
-        "pro": false
+        "pro": false,
+        "source": "Каталог ANTHBOT Россия, стр. 20",
+        "rate": 150
       }
     ],
     "rtk_from_sotkas": 10,
@@ -2502,6 +2572,8 @@
     "normal_days": 2,
     "exception_days": 3,
     "source": "Практика установщика ANTHBOT Россия, сезоны 2025 и 2026. Более 300 установок.",
-    "zones": "Соедините зоны переходами. Под соснами 70 мм после уборки шишек, перед домом 50 мм. При утреннем поливе косите вечером после высыхания травы. Проверьте поддержку отдельных настроек зон."
+    "zones": "Соедините зоны переходами. Под соснами 70 мм после уборки шишек, перед домом 50 мм. При утреннем поливе косите вечером после высыхания травы. Проверьте поддержку отдельных настроек зон.",
+    "timing_note": "Время и площадь за выезд ориентировочные. Расчёт по одному проходу. В дополнительном сценарии выезд на 20% короче, зарядка без изменений. Это проверка запаса времени.",
+    "area_note": "M9 Pro: в каталоге 1000 м², на сайте 1500 м². Выше 1000 м² требуется уточнение версии."
   }
 }
