@@ -4,7 +4,7 @@
 
 - [Об авторах и источниках](https://shumared.github.io/anthbot-russia/about.html)
 
-- [Опыт установщика](https://shumared.github.io/anthbot-russia/about.html#experience) Около пяти лет работы, более 300 установок за сезоны 2025 и 2026 годов.
+- [Опыт команды ANTHBOT Россия](https://shumared.github.io/anthbot-russia/about.html#experience) Команда работает около пяти лет, более 300 установок за сезоны 2025 и 2026 годов.
 - [Характеристики и практические рекомендации](https://shumared.github.io/anthbot-russia/about.html#examples) Как различать данные каталога и примеры с отдельных участков.
 - [Источники и проверка данных](https://shumared.github.io/anthbot-russia/about.html#sources)
 
