@@ -4,6 +4,9 @@
 
 ## Справочник и инструменты
 
+- [Действительно ли вам нужен травосборник?](https://shumared.github.io/anthbot-russia/grass.html) Рекомендация установщика для тех, кто вывозит срез, начать с мульчирования. Обе N8 умеют мульчировать и собирать. Учитывайте уборку после выгрузки и повороты у кустов.
+- [Мифы о роботах-газонокосилках](https://shumared.github.io/anthbot-russia/myths.html) · [JSON](https://shumared.github.io/anthbot-russia/myths.json)
+
 - [Энциклопедия проблем](https://shumared.github.io/anthbot-russia/problems.html) · [JSON](https://shumared.github.io/anthbot-russia/problems.json)
 
 - [План покоса по зонам](https://shumared.github.io/anthbot-russia/zones.html)

@@ -26,9 +26,9 @@
 <label>Проезд между зонами<select id="lPath"><option value="clear">Свободный или зона одна</option><option value="test">Есть дорожка или узкий проход</option><option value="none">Проезда нет, ступени или забор</option></select></label>
 <label>Самый крутой склон<select id="lSlope"><option value="flat">Ровно или небольшой уклон</option><option value="test">Крутой, у края или не измерял</option><option value="over">Больше 24° (примерно 45%)</option></select></label>
 <label>Сколько часов в день можно косить?<input id="lHours" type="number" value="8" step="any" min="0.1" max="24" required inputmode="decimal"><small>Весь промежуток вместе с зарядками. Исключите полив и время, пока трава мокрая.</small></label>
-<label>Нужно собирать траву?<select id="lBag"><option value="no">Нет, достаточно мульчирования</option><option value="yes">Да, нужен травосборник</option></select></label>
+<label>Куда вы деваете скошенную траву?<select id="lBag"><option value="no">Вывожу или оставляю на газоне</option><option value="unsure">Пока не знаю</option><option value="compost">Использую для компоста</option><option value="leaves">Думаю о сборе осенней листвы</option><option value="yes">Хочу регулярно собирать траву</option></select><small>Если срез выбрасываете, попробуйте мульчирование.</small></label>
 </div>
-<div class="flags8"><label><input type="checkbox" id="lPine">Под соснами падают шишки</label><label><input type="checkbox" id="lWater">Утром работает автополив</label></div>
+<p><a href="grass.html">Действительно ли вам нужен травосборник?</a> · <a href="grass.html#leaves">А если только ради листьев?</a></p><div class="flags8"><label><input type="checkbox" id="lPine">Под соснами падают шишки</label><label><input type="checkbox" id="lWater">Утром работает автополив</label></div>
 <div class="buttons8"><button>Подобрать робота</button><button type="button" class="pale8" id="example8">Пример на 12 сотках</button><button type="reset" class="pale8">Сбросить</button></div>
 </form>
 <div id="answer8" hidden tabindex="-1">
@@ -102,7 +102,7 @@ let x;
 function add(t,tag='p',cls=''){let n=document.createElement(tag);n.textContent=t;n.className=cls;rec.append(n);return n}
 function warn(t){add(t,'p','alert8')}
 function draw(){
- x={a:num('Size'),z:num('Zones'),h:num('Hours'),sky:val('Sky'),hard:val('Shape')==='hard',slope:val('Slope'),bag:val('Bag')==='yes',path:val('Path')};
+ x={a:num('Size'),z:num('Zones'),h:num('Hours'),sky:val('Sky'),hard:val('Shape')==='hard',slope:val('Slope'),bag:['yes','compost'].includes(val('Bag')),path:val('Path')};
  const {m,alt,stop,large,hard,tight,shade,hybrid}=choose(x);
  answer.hidden=false;rec.replaceChildren();result.textContent='';
  $8('timing8').hidden=!!stop;
@@ -118,7 +118,9 @@ function draw(){
  else add('Для RTK потребуется открытое место под антенну. Проверьте сигнал на дальнем краю и возле деревьев.');
  if(m.max===5)add('Для простой лужайки до 5 соток начинаем с компактной M5. Увеличивать площадь сверх этого предела не советуем из-за частых подзарядок.');
  if(!conflict&&m.max>x.a&&m.max>5&&!m.bag)add('Запас по заявленной площади составляет '+fmt((m.max-x.a)*100)+' м². По нему нельзя определить время полного покоса. Для этого ниже есть расчёт по выездам.');
- if(m.bag)add('N8 собирает траву. Выберите место выгрузки и включите поездки к нему в замер.');
+ if(m.bag)add('Для регулярного сбора рассматриваем N8. Задайте точку выгрузки, учтите время поездок и чистку мешка. Если площадка отдельно от компоста, срез придётся переносить. У роз проверьте повороты с мешком. Если вывозить траву не хочется, сравните с мульчированием.');
+ else if(val('Bag')==='leaves')add('Для короткого листопада начинаем с мульчирования. Если деревьев много и сухая осень долгая, сравните с N8 в режиме подметания. Для этого выберите регулярный сбор.');
+ else add('При регулярном мульчировании мелкий срез остаётся в траве. Обычно собирать и вывозить его не приходится.');
  if(hybrid&&!m.pro)warn('Проверка на месте обязательна. Подходящий по площади, зонам и сбору травы гибрид в этой подборке не найден. Убедитесь, что сигнал устойчив под кронами.');
  if(shade&&large)warn('При плотных кронах убедитесь, что для антенны есть открытое небо. Если такого места нет, понадобится осмотр участка.');
  if(x.slope==='test')warn('Измерьте уклон внутри газона и у его границы. До проверки допустимых значений для этой модели рекомендация предварительная.');
