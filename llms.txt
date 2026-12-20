@@ -4,6 +4,10 @@
 
 - [Об авторах и источниках](https://shumared.github.io/anthbot-russia/about.html)
 
+- [Опыт установщика](https://shumared.github.io/anthbot-russia/about.html#experience) Около пяти лет работы, более 300 установок за сезоны 2025 и 2026 годов.
+- [Характеристики и практические рекомендации](https://shumared.github.io/anthbot-russia/about.html#examples) Как различать данные каталога и примеры с отдельных участков.
+- [Источники и проверка данных](https://shumared.github.io/anthbot-russia/about.html#sources)
+
 ## Справочник и инструменты
 
 - [Когда я не рекомендую покупать робота-газонокосилку](https://shumared.github.io/anthbot-russia/fit.html) Проверка участка и ожиданий владельца.
