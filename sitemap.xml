@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://shumared.github.io/anthbot-russia/</loc></url>
+<url><loc>https://shumared.github.io/anthbot-russia/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://shumared.github.io/anthbot-russia/ask.html</loc></url>
 <url><loc>https://shumared.github.io/anthbot-russia/diagnostics.html</loc></url>
 <url><loc>https://shumared.github.io/anthbot-russia/e101.html</loc></url>
@@ -52,10 +52,11 @@
 <url><loc>https://shumared.github.io/anthbot-russia/picker.html</loc></url>
 <url><loc>https://shumared.github.io/anthbot-russia/pion-1000.html</loc></url>
 <url><loc>https://shumared.github.io/anthbot-russia/prepare.html</loc></url>
-<url><loc>https://shumared.github.io/anthbot-russia/practice.html</loc></url>
+<url><loc>https://shumared.github.io/anthbot-russia/practice.html</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://shumared.github.io/anthbot-russia/zones.html</loc></url>
-<url><loc>https://shumared.github.io/anthbot-russia/problems.html</loc></url>
-<url><loc>https://shumared.github.io/anthbot-russia/myths.html</loc></url>
-<url><loc>https://shumared.github.io/anthbot-russia/grass.html</loc></url>
-<url><loc>https://shumared.github.io/anthbot-russia/fit.html</loc></url>
+<url><loc>https://shumared.github.io/anthbot-russia/problems.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://shumared.github.io/anthbot-russia/myths.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://shumared.github.io/anthbot-russia/grass.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://shumared.github.io/anthbot-russia/fit.html</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://shumared.github.io/anthbot-russia/about.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
