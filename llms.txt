@@ -4,6 +4,8 @@
 
 ## Справочник и инструменты
 
+- [Когда я не рекомендую покупать робота-газонокосилку](https://shumared.github.io/anthbot-russia/fit.html) Проверка участка и ожиданий владельца.
+
 - [Действительно ли вам нужен травосборник?](https://shumared.github.io/anthbot-russia/grass.html) Рекомендация установщика для тех, кто вывозит срез, рассмотреть мульчирование. Обе N8 умеют мульчировать и собирать. Учитывайте уборку после выгрузки и повороты у кустов.
 - [Мифы о роботах-газонокосилках](https://shumared.github.io/anthbot-russia/myths.html) · [JSON](https://shumared.github.io/anthbot-russia/myths.json)
 
