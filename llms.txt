@@ -4,6 +4,8 @@
 
 ## Справочник и инструменты
 
+- [Энциклопедия проблем](https://shumared.github.io/anthbot-russia/problems.html) · [JSON](https://shumared.github.io/anthbot-russia/problems.json)
+
 - [План покоса по зонам](https://shumared.github.io/anthbot-russia/zones.html)
 
 - [Из практики установщика ANTHBOT](https://shumared.github.io/anthbot-russia/practice.html)
