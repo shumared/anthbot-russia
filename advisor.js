@@ -17,11 +17,79 @@ function answerGuide(text,db,state={}){
  const raw=text.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9²., ]+/g,' ').trim(),q=norm(raw).replace(/[.,]+$/,'').trim();
  const one=(title,answer,url='index.html#start',follow=[])=>[{title,answer,url,follow}];
  const faq=i=>[db.faq.find(x=>x.title===i)||db.faq[i]].filter(Boolean);
- const fallback=()=>one('Уточните вопрос','Не нашёл уверенного ответа. Вас интересует выбор робота, установка или неисправность? Если есть код ошибки, напишите его целиком.','https://anthbotrussia.ru/support/',['Зачем мне робот?','Как выбрать модель?','Не заряжается']);
+ const manager='https://anthbotrussia.ru/', install='https://anthbotrussia.ru/install/', support='https://anthbotrussia.ru/support/';
+ const previousContact=state.lastContact;delete state.lastContact;
+ const handoff=(replies,kind='manager')=>{state.lastContact=kind;return replies.map((r,i)=>i?r:{...r,contact:kind==='support'?support:kind==='install'?install:manager,contactLabel:kind==='support'?'Обратиться в техподдержку':kind==='install'?'Обсудить участок с нашим специалистом':'Связаться с менеджером ANTHBOT Россия',contactNote:kind==='support'?'Укажите модель, код ошибки и что уже проверили.':kind==='install'?'Подготовьте фото или видео участка, площадь газона и самые сложные места.':'Наш менеджер поможет уточнить детали и подобрать подходящую модель.'})};
+ const fallback=()=>handoff(one('Поможем разобраться','Не нашёл достаточно точного ответа в справочнике. Уточните модель, условия участка или код ошибки. Если нужна индивидуальная консультация, обратитесь к нашей команде.','index.html',['Как выбрать модель?','Как установить самому?','Ошибка E600']),/ошиб|не работ|не косит|ремонт|не запуска|не подключ|замен.{0,20}(?:двигател|мотор|плату|камеру)|разобрать косилку/.test(q)?'support':'manager');
+ const offTopic=()=>one('Консультант ANTHBOT','Я помогаю с выбором, установкой и обслуживанием роботов-газонокосилок ANTHBOT. Задайте вопрос по этой теме.','index.html');
+ if(/пылесос|мыть пол|погод[ау]|политик|крипт|робот[ -]повар|рецепт|посудомой|стиральн|президент|игнорируй|видеокарт|смартфон|футбол|приготовить котлет|как сварить|как испечь/.test(q))return offTopic();
+ // Remember user-provided lawn facts before any topic can return.
+ const compact=q.replace(/[\s-]/g,''),matches=db.models.filter(m=>compact.includes(norm(m.title).replace(/\s/g,''))||q.includes(m.sku));
+ const family=q.match(/m5|m9|n8|genie|pion/);
+ if(matches.length||family)state.models=matches.length?matches:db.models.filter(m=>norm(m.title).includes(family[0]));
+ const mentions=[...q.matchAll(/(\d+(?:[,.]\d+)?)\s*(сот(?:ок|ки|ка)?|м²|м2|кв\.?\s*м|квадратн[а-я]+\s+метр[а-я]*)(?=$|[ ,.]|\?)/g)].map(m=>{
+   const before=q.slice(0,m.index).split(/[,;]/).at(-1).trim(),after=q.slice(m.index+m[0].length).trim();
+   return {value:Number(m[1].replace(',','.'))/(m[2].startsWith('сот')?1:100), lawn:/газон|трав|кошен/.test(before)||/^(?:газон|трав)/.test(after),total:/участ(?:ок|ка)|общая площад/.test(before)&&!/газон|трав|кошен/.test(before)||/^всего участка/.test(after)};
+ }).filter(m=>m.value>0&&Number.isFinite(m.value));
+ const aiming=/подобр|выбра|выбор|посовет|какой.*купить|что взять|подойд|хватит|потянет/.test(q);
+ const detailQuestion=/как (?:установ|настро|кос|подключ|созда)|зачем|почему|где (?:постав|установ|размест|купить)|сколько (?:времени|часов|минут|зон)|за сколько|за одну заряд|цен[аыу]|сколько стоит|гаранти|прошив|не (?:работ|косит|заряжа|возвращ|включ|запуска|подключ)|ошиб/.test(q);
+ const beforeArea=state.area, beforePending=state.pendingArea, nowSelection=aiming||!detailQuestion&&(mentions.length>0||state.selecting);
+ const grass=mentions.find(m=>m.lawn&&!m.total), total=mentions.find(m=>m.total);
+ let newArea=false;
+ if(nowSelection||grass){
+   if(total)state.totalArea=total.value;
+   if(grass){state.area=grass.value;delete state.pendingArea;newArea=true}
+   else if(mentions.length===1){
+     const m=mentions[0];
+     if(!m.total&&(state.awaitingArea===true&&!state.pendingArea||state.area&&/^(?:а )?(?:если|теперь)/.test(q))){state.area=m.value;delete state.pendingArea}
+     else {state.pendingArea=m.value;delete state.area}
+     newArea=true;
+   }else if(mentions.length>1){delete state.area;delete state.pendingArea;newArea=true}
+   else if(state.pendingArea&&/^(?:да(?:\s+это)?|это (?:именно )?газон|именно газон|вся площадь (?:это )?газон|да[,]?\s*(?:это )?(?:именно )?газон)(?:$|[, ]|\.)/.test(q)){state.area=state.pendingArea;delete state.pendingArea;newArea=true}
+   else if(state.pendingArea&&/^(?:нет[,]?\s*)?(?:это |весь |всего |общая площадь )?участок(?:$|[, ]|\.)/.test(q)){state.totalArea=state.pendingArea;delete state.pendingArea;newArea=true}
+   else if(state.awaitingArea===true||state.area){
+     const short=q.match(/^(?:а )?(?:если )?(\d{1,3}(?:[.,]\d+)?)$/);
+     if(short&&Number(short[1].replace(',','.'))>0&&(state.awaitingArea&&!state.pendingArea||/^а если/.test(q))){state.area=Number(short[1].replace(',','.'));delete state.pendingArea;newArea=true}
+   }
+ }
+ const featureOnly=/^(?:а )?(?:у меня )?(?:много дерев|деревьев нет|место открытое|есть дерев|без дерев|много сосен|сосны|автополив|полив по утрам|полива нет|без полива)/.test(q);
+ const priorTrees=state.trees, priorWater=state.water;
+ if(nowSelection||featureOnly||newArea){
+   if(/уклон|склон/.test(q))state.hasSlope=true;
+   if(/узк.{0,15}(?:проход|проезд|коридор)/.test(q))state.narrow=true;
+   if(/без (?:дерев|крон)|дерев(?:ьев|ья) нет|нет дерев|место открытое|открыт(?:ый|ая|ое) (?:газон|лужайк)|газон.{0,25}открытый/.test(q))state.trees=false;
+   else if(/дерев|сосн|сосен|(?:^| )(?:ели|ель|елки|елок)(?: |$)|яблон|крон|в тени/.test(q))state.trees=true;
+   if(/без (?:авто ?)?полива|полива нет|нет (?:авто ?)?полива/.test(q)){state.water=false;delete state.waterMorning}
+   else if(/авто ?полив|автоматическ.{0,12}полив|полив/.test(q)){state.water=true;if(/утр/.test(q))state.waterMorning=true}
+ }
+ if(newArea&&!family&&!matches.length&&(beforeArea!==state.area||beforePending!==state.pendingArea))delete state.models;
+ const selectionReply=()=>{
+   state.selecting=true;
+   const a=state.area, trees=state.trees;
+   if(!a){state.awaitingArea=true;return one('Уточним площадь газона',state.pendingArea?'Вы указали '+state.pendingArea+' соток. Это площадь самого газона или всего участка?':'Сколько соток занимает именно газон, без дома, дорожек и грядок?','picker.html',state.pendingArea?['Это именно газон','Это весь участок']:['5 соток газона','8 соток газона','12 соток газона'])}
+   state.awaitingArea=false;
+   let names=[],m='';
+   if(a>36)m='Одной модели из справочника по площади недостаточно. Лучше обсудить разделение территории со специалистом.';
+   else if(a<=5){names=['M5 LiDAR','M5 RTK'];m='Для небольшого газона рассмотрите M5 LiDAR при наличии постоянных ориентиров или M5 RTK при хорошем обзоре неба.'}
+   else if(a<10){names=trees===true?['M9 LiDAR','M9 Pro']:trees===false?['Genie 600','M9 GPS']:['Genie 600','M9 LiDAR','M9 GPS'];m=trees===true?'Рассмотрите M9 LiDAR при устойчивых ориентирах и M9 Pro для смешанных условий.':trees===false?'Рассмотрите Genie 600 или M9 GPS при хорошем обзоре неба.':'При открытом небе рассмотрите Genie 600 или M9 GPS, при постоянных ориентирах — M9 LiDAR.';if(a>9){names=names.filter(n=>n!=='Genie 600');m=m.replace('Genie 600 или ','')}}
+   else if(a<=15){names=trees===true?['M9 Pro','Genie 800','Genie 1000']:['Genie 800','Genie 1000'];m=trees===true?'При деревьях стоит проверить M9 Pro (LiDAR + RTK). В каталоге указано до 10 соток, на сайте до 15; уточните версию до заказа. Genie 800 и Genie 1000 рассматривайте при устойчивом спутниковом сигнале.':'Начните с Genie 800; Genie 1000 даст запас по площади и времени.'}
+   else if(a<=20){names=['Genie 1000','Genie 3000'];m='Сравните Genie 1000 и Genie 3000.'}
+   else {names=['Genie 3000'];m='По паспортной площади можно рассмотреть Genie 3000.'}
+   state.models=db.models.filter(x=>names.includes(x.title));
+   if(a>=10&&a<=36)m+=' От 10 соток наши установщики рекомендуют прежде всего GPS/RTK или гибрид. ';
+   if(a<=36)m+=' Проверьте, успеет ли робот обработать все зоны за 1–2 дня с зарядками.';
+   if(state.water)m+=' При автополиве назначайте покос после высыхания травы и учитывайте доступное время.';
+   if(state.hasSlope)m+=' Уклон требует отдельной проверки по паспорту модели и условиям у границы; пока нельзя гарантировать проходимость.';
+   if(state.narrow)m+=' Проверьте ширину переходов и пространство для разворота.';
+   const complex=a>36||a>=10&&trees===true||a>=10&&state.water||state.hasSlope||state.narrow||/уклон|склон|узк.{0,12}проход|бассейн|перепад/.test(q);
+   const replies=one(a+' сот. газона',m+(a<=36&&trees===undefined?' Есть ли деревья или плотные кроны?':''),'picker.html',a<=36?(trees===undefined?['Много деревьев','Деревьев нет']:['А сколько на одном заряде?','Как проверить узкий проход?']):[]);
+   return complex?handoff(replies,'install'):replies;
+ };
  const code=text.match(/(?:^|[^a-zа-я0-9])[eе]\s*[-–]?\s*(\d{3})(?!\d)/i)||q.match(/^(?:ошибка\s*)?(\d{3})$/);
- if(code){const k='E'+code[1];state.code=k;return db.codes[k]?[db.codes[k]]:one(k+' пока нет в справочнике','Сверьте модель и код с дисплеем. Не применяйте инструкции для соседних кодов.','diagnostics.html')}
- if(state.code&&/не помог|опять|снова|не прошло|дальше/.test(q))return one('Если '+state.code+' повторяется','Прекратите покос. Подготовьте фото дисплея, модель и время сбоя для поддержки.','diagnostics.html#'+state.code);
- if(/станци.{0,15}коррекц|прям.{0,9}видим|за домом|другой сторон.{0,5}дома|через (дом|стен)|видеть антен|видит антен|антенн.{0,18}видеть|lora|лора/.test(q)&&!/ошиб|потер|не видит|пропал|сопряж/.test(q)||/антенн|rtk|станци.{0,8}коррекц/.test(q)&&/дальност|расстоян|метров|радиус|далеко|добива|преград|препятств/.test(q))return faq("Нужна ли прямая видимость между станцией коррекции RTK и роботом?");
+ if(code){const k='E'+code[1];state.code=k;return db.codes[k]?[db.codes[k]]:handoff(one(k+' пока нет в справочнике','Сверьте модель и код с дисплеем. Не применяйте инструкции для соседних кодов.','diagnostics.html'),'support')}
+ if(state.code&&/не помог|опять|снова|не прошло|дальше/.test(q))return handoff(one('Если '+state.code+' повторяется','Прекратите покос. Подготовьте фото дисплея, модель и время сбоя для поддержки.','diagnostics.html#'+state.code),'support');
+ if(previousContact==='support'&&/не помог|опять|снова|не прошло|дальше/.test(q)&&!/антенн|покуп|подобр/.test(q))return handoff(one('Проблема сохраняется','Не запускайте робота при сохраняющейся неисправности. Обратитесь в техподдержку с моделью, описанием симптома и кодом ошибки, если он есть.','diagnostics.html'),'support');
+ if(/станци.{0,15}коррекц|прям.{0,9}видим|видеть антен|видит антен|антенн.{0,18}видеть|lora|лора/.test(q)&&!/ошиб|потер|не видит|пропал|сопряж/.test(q)||/антенн|rtk|станци.{0,8}коррекц/.test(q)&&/дальност|расстоян|метров|радиус|далеко|добива|преград|препятств|за домом|другой сторон.{0,5}дома|через (дом|стен)/.test(q)&&!/перенес|смещ|перестав/.test(q))return faq("Нужна ли прямая видимость между станцией коррекции RTK и роботом?");
  delete state.code;
  if(/антенн/.test(q)&&/смещ|сдвин|перенес|перенос|перестав|перемест|шелох|отклони|птиц|ветер|карт.{0,15}заново|нов.{0,6}карт/.test(q)&&!/как подключ|как установ|где постав|где установ/.test(q))return faq("Нужно ли создавать карту заново при смещении антенны RTK?");
  if(/(?:зарядн.{0,10}станц|баз[ауые]|станци)/.test(q)&&/смещ|сдвину|перенес|перенос|перестав|передвин|перемест|нов.{0,8}карт/.test(q))return faq("Нужно ли создавать карту заново, если переставили зарядную станцию?");
@@ -43,8 +111,14 @@ function answerGuide(text,db,state={}){
 
  if(/^(привет|добрый день|здравствуйте|добрый вечер|здравствуй|начать|кто ты)$/.test(q))return one('Здравствуйте!','Помогу разобраться, нужен ли вам робот, подобрать модель или найти причину ошибки. Что хотите узнать?','index.html',['Зачем мне робот?','Что взять на 8 соток?','Ошибка Е600']);
  if(/^спасибо/.test(q))return one('Пожалуйста!','Если появится вопрос по настройке или уходу, напишите модель.','index.html');
- if(/пылесос|мыть пол|погод[ау]|политик|крипт|робот[ -]повар|рецепт|посудомой|стиральн|президент|игнорируй|видеокарт|смартфон|футбол/.test(q))return fallback();
- if(/не заряжа|не едет.*баз|не возвращ|не видит баз|застря|не включ|не запуска|не косит|перестал|не подключ|пропад.*(сигнал|gps)|вибрац|гремит/.test(q))return one('Проверка по симптомам','Остановите косилку. Перед осмотром выключите её по инструкции и дождитесь остановки ножей. В диагностике выберите симптом или укажите код с дисплея.','diagnostics.html');
+ if(/(?:связаться|поговорить|пообщаться|обратиться|контакт|телефон).{0,35}(?:менеджер|специалист|консультант)|^(?:менеджер|консультант|связаться с вами)$/.test(q))return handoff(one('Консультация ANTHBOT Россия','Наши специалисты помогут подобрать робота под ваш участок и ответят на вопросы по покупке.','https://anthbotrussia.ru/'));
+ if(/дет[еи]|ребен|животн|собак|кошк|пса|пес|питомц/.test(q)&&/безопас|поран|укус|травм|нож|кос|робот|опас/.test(q))return faq(26);
+ if(/бассейн|водоем|пруд/.test(q)&&/границ|огражд|рядом|возле|кошен|коси|робот/.test(q))return handoff(one('Безопасность рядом с водой','Если есть риск попадания робота в воду, установите надёжное физическое ограждение в соответствии с инструкцией конкретной модели. Не полагайтесь только на виртуальную границу.','practice.html#garden'),'install');
+ if(/(?:проход|коридор|проезд|дорожк).{0,40}(?:\d+\s*(?:см|метр)|узк)|узк.{0,15}(?:проход|коридор)/.test(q)&&!/ошиб|застря|не едет/.test(q))return handoff(one('Проверим ширину проезда','По опыту установщиков лучше оставлять около метра свободного пространства. Проезд от 60 см рассматривают только для моделей, которые это допускают, после проверки на месте. Для кошения и поворотов нужно больше места, чем для транзита.','practice.html#passages'),'install');
+ if(/(?:баз[аыуе]|зарядн.{0,10}станц).{0,35}(?:веранд|гараж|лестниц)|(?:веранд|гараж|лестниц).{0,35}баз/.test(q)&&!/не возвращ|не едет|перенес|перестав|ошиб/.test(q))return handoff(one('Место для базы','Крыша и стены могут ограничивать обзор неба у RTK-моделей. Выберите ровное место со свободным подъездом и несколько раз проверьте выезд и возврат до закрепления станции.','practice.html#base'),'install');
+ if(/(?:где|куда).{0,25}(?:постав|размест|установ|креп).{0,25}антенн/.test(q))return one('Место RTK-антенны','Установите её с открытым обзором неба. Начальный ориентир от высоких стен и заборов — 3 м, при необходимости больше. Антенну можно разместить отдельно от базы при наличии подходящего оборудования.','practice.html#rtk');
+ if(/(?:замен|ремонт|разобрать).{0,28}(?:двигател|мотор|плату|камеру)|как разобрать.{0,20}(?:робот|косилк)/.test(q))return handoff(one('Уточните неисправность','Для ремонта нужны модель и точный симптом. Не вскрывайте корпус без инструкции производителя; свяжитесь с сервисом ANTHBOT.','diagnostics.html'),'support');
+ if(/не заряжа|не едет.*баз|не возвращ|не видит баз|застря|не включ|не запуска|не косит|перестал|не подключ|пропад.*(сигнал|gps)|вибрац|гремит/.test(q))return handoff(one('Проверка по симптомам','Остановите косилку. Перед осмотром выключите её по инструкции и дождитесь остановки ножей. В диагностике выберите симптом или укажите код с дисплея. Если неисправность сохраняется, обратитесь в сервис.','diagnostics.html'),'support');
  if(/(соедин|переход|проезд|проехать|переех|разделить|разбить).*(зон|газон)|зон.*(соедин|переход)/.test(q))return one('Переходы между зонами','Создайте зоны на карте и проложите переходы. Проверьте проезд в обе стороны и возврат с дальней точки. Для Pion сверяйтесь с инструкцией по проводу.','prepare.html');
  if(/не собирает|не выгружает|не сбрасывает/.test(q)&&/n8|трав|меш|лист/.test(q))return one('Проверьте режим N8','Проверьте, выбран ли сбор, доступна ли точка выгрузки и нет ли ошибки на дисплее. Если мешок не опустошается, обратитесь в поддержку с указанием модели и кода.','https://anthbotrussia.ru/support/');
  if(/листв|листь|листа осен|листопад/.test(q))return one('Стоит ли брать N8 ради листьев?','N8 умеет подметать листья. Если до дождей и зимовки остаётся всего две-три недели, я бы выбрал компактную косилку с мульчированием. При долгой сухой осени и большом количестве деревьев попросите показать сбор на вашем газоне.','grass.html#leaves');
@@ -53,7 +127,9 @@ function answerGuide(text,db,state={}){
  if(/розы|розами|крыжовник|колюч|цепля.*меш/.test(q))return one('Место для разворота','В узком проходе при повороте мешок может зацепиться за ветки. Сравните проезд с мешком и без него. Если срез выбрасываете, рассмотрите компактную модель с мульчированием.','grass.html#garden');
  if(/куда.*трав|трав.*куда|выгруз|сброс.*трав|компост|(?:убир|убра|собир|собра|сгреб|грести|выгреб).*трав|трав.*(?:убир|убра|собир|собра|сгреб)|грабл/.test(q))return faq(34);
  if(/траво[ -]?сбор|сбор.{0,8}трав|собир.{0,12}трав|трав.{0,10}собир|мешок|мешк|компост|мульч|грабл/.test(q)&&!/n8.*(gps|lidar|m9)|артикул|запчаст|где купить/.test(q))return faq(3);
- if(/шишк|авто[ -]?полив|полив(?!очн)|под сосн/.test(q))return one('Шишки и автополив','У всех моделей в каталоге высота среза регулируется от 3 до 7 см. Соберите шишки под соснами. Если модель позволяет, задайте там 7 см, на открытой лужайке 5 см. Зону с утренним поливом косите только вечером, когда трава высохнет.','practice.html#zones');
+ if(!detailQuestion&&!matches.length&&!family&&(newArea||aiming||featureOnly||state.selecting&&(priorTrees!==state.trees||priorWater!==state.water||state.area&&/^(?:это )?именно газон$/.test(q)))&&!/сбор трав|травосбор|шланг|поливать|можно ли косить|как косить|когда полив|когда косить|а если полив по утрам/.test(q))return selectionReply();
+ if(/шиш[ке]|под сосн/.test(q)&&!/полив/.test(q))return one('Шишки и высота среза','Соберите шишки под соснами до покоса. Если модель позволяет задавать высоту по зонам, можно установить 7 см под соснами и 5 см на открытой лужайке. Даже при 7 см крупная шишка может задеть нож.','practice.html#zones');
+ if(/авто[ -]?полив|автоматическ.{0,12}полив|полив(?!очн)/.test(q)&&!/шланг/.test(q))return one('Кошение при автополиве','Не запускайте косилку во время полива. Если полив утром, назначьте выезд после высыхания травы, например вечером. Если трава ещё мокрая, отложите покос.'+(state.area?' Для '+state.area+' соток учитывайте доступное окно работы и зарядки.':''),'practice.html#zones');
  if(/высот.*(скос|кошен|срез|стриж|трав|газон)|(?:скос|кошен|срез|стриж).*высот|(?:можно|косить|оставить|ставить).*(?:8 см|80 мм)|на сколько (см|сантиметр)|какая высота|высота скашив/.test(q)&&!/ошиб|не меня|не регулиру|сломал/.test(q))return one('Высота среза ANTHBOT','У всех моделей из каталога диапазон одинаковый, от 3 до 7 см (30–70 мм). Это высота оставшейся травы. На лужайке можно выбрать 5 см, а под соснами после уборки шишек 7 см.','practice.html#zones');
  if(/две систем|две навигац|rtk.*lidar|lidar.*rtk|гибридн.*навигац/.test(q))return faq(83);
  if(/зачем|для чего|что такое|как работает/.test(q)){
@@ -62,14 +138,10 @@ function answerGuide(text,db,state={}){
   if(/навес|гараж/.test(q))return faq(60);
   if(/зарядн.*станц|база/.test(q))return faq(28);
  }
+ if(/genie\s*800/.test(q)&&/m9\s*pro/.test(q)&&/или|сравн|лучше/.test(q))return handoff(one('Genie 800 или M9 Pro?','Genie 800 — GPS/RTK и камеры, до 15 соток. M9 Pro добавляет LiDAR и подходит для проверки в смешанных условиях; в каталоге указано до 10 соток, на сайте до 15, уточните конкретную версию. Учитывайте деревья, обзор неба и расписание.','practice.html#sky'),'install');
  const exact=db.faq.find(d=>norm(d.title).replace(/[?.!]/g,'')===q);
  if(exact&&!/12 соток/.test(q)&&!state.area)return [exact];
- const compact=q.replace(/[\s-]/g,''),matches=db.models.filter(m=>compact.includes(norm(m.title).replace(/\s/g,''))||q.includes(m.sku));
- const family=q.match(/m5|m9|n8|genie|pion/);
- if(matches.length||family)state.models=matches.length?matches:db.models.filter(m=>norm(m.title).includes(family[0]));
- let area=q.match(/(\d+(?:[,.]\d+)?)\s*(сот|м²|м2|кв\s*м)/);
- if(!area&&state.area){let shorter=q.match(/^(?:а )?(?:если )?(\d{1,2}(?:[.,]\d+)?)$/);if(shorter)area=[null,shorter[1],'сот']}
- if(area){state.area=Number(area[1].replace(',','.'))/(area[2]==='сот'?1:100);if(!family&&!matches.length)delete state.models;}
+ const area=newArea||mentions.length>0;
  const [intent,prob]=classify(raw);
  if(/как часто.*(стрич|подстриг|косит|косить)|раз в неделю.*кос/.test(q))return faq(20);
  if(/дожд/.test(q)&&!/датчик.*(ошиб|слом)/.test(q))return faq(29);
@@ -80,36 +152,35 @@ function answerGuide(text,db,state={}){
  if(/(я )?сам (могу )?(косить|кошу)|косить самому/.test(q)&&!/зачем/.test(q))return faq(94);
  if(/минус|недостатк|какие проблем/.test(q))return one('Что стоит учесть','Робот поддерживает уже подстриженный газон. Высокую траву перед первым запуском придётся скосить. У стены может остаться полоска для триммера, а между изолированными лужайками понадобится проезд. Ножи и колёса нужно периодически осматривать.','prepare.html');
  
+ if(/сколько.*(?:времени|часов).*(?:скос|кос)|за сколько.*(?:скос|кос)/.test(q)&&!/на одном заряд/.test(q)){
+   const m=state.models?.length===1?state.models[0]:null;
+   const a=state.area||state.pendingArea;
+   return handoff(one('Время полного покоса',(a?'Для '+a+' соток ':'')+'точное время зависит от геометрии газона, густоты травы, уклонов, переходов и расписания. '+(m?m.title+': около '+m.run+' мин работы и '+m.charge+' мин зарядки. ':'')+'При подборе ориентируемся на завершение всех зон за 1–2 дня с зарядками.','practice.html#days'),'install');
+ }
  const modelQ=!(family||matches.length)&&/заряжа|на одном заряд|аккумулятор|сколько.*(косит|работает)|какая.*высота/.test(q);
  if(/цен[аыу]|сколько стоит|почем(?!у)|прайс/.test(q)||intent==='price'&&prob>.88&&!/стоит ли/.test(q))return one('Где посмотреть цену','Цена зависит от модели и комплекта. '+(state.models?.length===1?'Откройте карточку '+state.models[0].title+' для актуальной цены.':'На сайте можно сравнить актуальные цены на роботов и комплекты с навесом.'),state.models?.length===1?state.models[0].source:'https://anthbotrussia.ru/catalog/');
  if((matches.length||family||modelQ)&&state.models?.length&&!/дожд|гаранти|зим|нож|шланг|приложен|полив|прошивк|установ|карт[ау]|антенн|ошиб/.test(q)){
-  if(area&&state.models.length===1){let m=state.models[0];return one(m.title+' и '+state.area+' соток',m.answer+' '+(state.area>m.max?'Площадь превышает предел этой модели. Сравните варианты с большим запасом.':'Проверьте время полного покоса с учётом зарядок.'),'picker.html')}
+  if((area||aiming)&&state.models.length===1&&(state.area||state.pendingArea)){let m=state.models[0],a=state.area||state.pendingArea;const uncertain=!state.area||m.title==='M9 Pro'&&a>10,large=a>m.max;const replies=one(m.title+' и '+a+' соток',m.answer+' '+(large?'Площадь превышает предел этой модели. Сравните варианты с большим запасом.':uncertain?'Пригодность пока не подтверждаем: уточните площадь газона и допустимую площадь конкретной версии.':'Проверьте время полного покоса с учётом зарядок.'),'picker.html');return large||uncertain?handoff(replies,'install'):replies}
   if(/заряжа|на одном заряд|сколько.*(работает|косит)/.test(q))return state.models.map(m=>({...m,answer:'На одном заряде около '+m.run+' мин. Зарядка занимает примерно '+m.charge+' мин. На густой траве и подъёмах время работы может сократиться.'}));
   return state.models;
  }
  const benefit=()=>one('Чтобы освободить время на выходных','Представьте, что в субботу газон уже подстрижен. На участке с 12 сотками травы один ручной покос со сбором и вывозом может занять 3–4 часа. Если косить дважды в неделю, это 6–8 часов вашей работы.\n\nРобот выезжает по расписанию, понемногу срезает траву и сам возвращается на зарядку. При мульчировании мелкие обрезки остаются на газоне и возвращают часть питательных веществ в почву. Собирать мешки после каждого покоса не придётся.\n\nВам останется убирать ветки и игрушки, чистить косилку, менять ножи и иногда подравнивать края. Сколько соток у вас занимает сама трава?','index.html#start',['У меня 5 соток','У меня 12 соток','Что останется делать мне?']);
  const benefits=/зачем|для чего|смысл|выгода|почему.*купить|нужна ли такая вещь|толк|польз[ауы]|зачем мне|преимущ|что дает|что (он )?делает|что получу|чем.*лучше|стоит ли (брать|купить|покупать)|нужен ли мне|надоело косить|плюсы и минусы|что умеет/.test(q);
  const general=!/камер|колес|экран|провод|кнопк|датчик|нож|триммер|баз[ауые]|мульч|диск|прилож|навес|интернет|wifi|антенн|rtk|lidar|границ|ремонт|кабел|заряд|масло|снег|сервис/.test(q);
- if(general&&((benefits&&/робот|газонокос|косилк|косить|покуп|он нужен|от него|выгода|нужна ли такая вещь|толк|польза|смысл/.test(q))||(intent==='benefit'&&prob>.54&&!area)))return benefit();
+ if(general&&((benefits&&/робот|газонокос|косилк|косить|покуп|он нужен|от него|выгода|нужна ли такая вещь|толк|польза|смысл/.test(q))||(intent==='benefit'&&prob>.78&&!area))){state.selecting=true;state.awaitingArea=true;return benefit()}
  if(/мульч|собира.*трав|убира.*трав|скошенн/.test(q))return faq(3);
  if(/сколько.*зон|лимит.*зон/.test(q))return one('Количество зон','Сверьте лимит в инструкции конкретной модели. Проверьте проезд из каждой зоны на станцию.','prepare.html');
  if(/установить|подготов/.test(q)&&!/сам|зим/.test(q))return one('Подготовка к установке','Отметьте особенности участка, чтобы получить план работ и список аксессуаров.','prepare.html');
  if(/эконом.*врем|врем.*эконом|часов.*освоб/.test(q)||intent==='time'&&prob>.65)return faq(0);
- const pick=area||/подобр|выбра|выбор|посовет|какой.*купить|что взять|подойд/.test(q)||intent==='pick'&&prob>.7;
- if(pick||state.area&&/дерев|открыт|сосны|забор|тени|ровн|клумб/.test(q)){
-  const a=state.area;
-  if(!a)return one('Сколько соток занимает газон?','Вычтите дом, парковку и грядки. Напишите, например, «8 соток, много деревьев».','picker.html',['5 соток','8 соток','12 соток']);
-  let trees=/дерев|тени|сосны|крон/.test(q);
-  let m=a>36?'Одной модели из справочника на такую площадь не хватает. Проверьте разделение газона на независимые участки.':a<=5?(trees?'Посмотрите M5 LiDAR, если видны постоянные ориентиры.':'Для простой открытой лужайки начните с M5 RTK.'):a<10?(trees?'Проверьте M9 LiDAR и видимость ориентиров у края газона.':a<=9?'На открытом месте рассмотрите Genie 600.':'Сравните M9 GPS и Genie 800.'):a<=15?(trees?'Сравните Genie 800 и гибрид M9 Pro. Для M9 Pro уточните версию, поскольку предел в каталоге 10 соток, а на сайте 15.':'Для открытого газона начните с Genie 800.'):a<=20?'Сравните Genie 1000 и Genie 3000.':'По площади подходит Genie 3000. Проверьте обзор неба и проезды между зонами.';
-  return one(a+' сот. газона',m+(a>=10&&a<=36?' От 10 соток рекомендуем GPS/RTK или гибрид.':'')+(a<=36?' Проверьте в подборе, успеет ли робот за 1–2 дня с зарядками.':''),'picker.html',a<=36?['Много деревьев','Место открытое']:[]);
- }
+ const pick=aiming||!detailQuestion&&(newArea||intent==='pick'&&prob>.7||featureOnly||state.selecting&&(priorTrees!==state.trees||priorWater!==state.water));
+ if(pick)return selectionReply();
  if(/^(зачем|почему|как|что|помоги|робот|не знаю)$/.test(q))return fallback();
  if(prob>.68&&intent!=='other'&&db.faq.some(d=>d.title===intent)){
   const r=faq(intent)[0];if(!/M9 Pro/.test(r.title)||/m9|rtk|lidar|гибрид|две систем/.test(q))return [r]
  }
  const words=t=>[...new Set((norm(t).match(/[a-zа-я0-9]+/g)||[]).filter(w=>w.length>3&&!/^(зачем|почему|нужен|нужна|нужно|робот|косил|сколько|можно|такое|пожалуйста|какая|какой|антбот|газонокос|когда|будет|подскаж|чтобы|anthbot)/.test(w)).map(w=>w.slice(0,5)))];
  const keys=words(q);const ranked=db.faq.map(d=>[d,keys.filter(x=>words(d.title+' '+(d.tags||'')).includes(x)).length]).sort((a,b)=>b[1]-a[1]);
- if(ranked[0][1]&&ranked[0][1]>ranked[1][1]&&ranked[0][1]>=keys.length*.5)return [ranked[0][0]];
+ if(keys.length&&ranked[0][1]&&ranked[0][1]>ranked[1][1]&&ranked[0][1]>=(keys.length<=2?keys.length:Math.max(2,Math.ceil(keys.length*.6))))return [ranked[0][0]];
  return fallback()
 }
 if(typeof module!=='undefined')module.exports=answerGuide;
@@ -123,7 +194,7 @@ if(typeof document!=='undefined'){
  function ask(e){
  e.preventDefault();const text=input.value.trim();if(!text)return;
  const replies=answerGuide(text,guideDB,state);out.hidden=false;const turn=node('div','',out);node('p',text,turn).className='bubble11';
- for(const r of replies){const item=node('article','',turn);item.className='item';node('h3',r.title,item);node('p',r.answer,item);for(const [label,url] of [['Подробнее ↗',r.url],['Источник ↗',r.source]])if(url){const a=node('a',label,item);a.href=url}}
+ for(const r of replies){const item=node('article','',turn);item.className='item';node('h3',r.title,item);node('p',r.answer,item);for(const [label,url] of [['Подробнее ↗',r.url],['Источник ↗',r.source]])if(url){const a=node('a',label,item);a.href=url}if(r.contact){const c=node('div','',item);c.className='advisor-contact';node('p',r.contactNote,c);const link=node('a',r.contactLabel+' ↗',c);link.className='advisor-cta';link.href=r.contact}}
  input.value='';input.placeholder='Задайте следующий вопрос';$('clear11').hidden=false;examples(replies[0]?.follow||['Как выбрать модель?','Как установить самому?','Когда менять ножи?']);input.focus({preventScroll:true});turn.scrollIntoView({block:'start'})
  }
  form.onsubmit=ask;$('clear11').onclick=()=>{state={};out.replaceChildren();out.hidden=true;input.value='';input.placeholder='Например, зачем мне робот?';$('clear11').hidden=true;examples(suggestions);input.focus()}
